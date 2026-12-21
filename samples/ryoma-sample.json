@@ -1,0 +1,1487 @@
+{
+  "app": "exercise-management",
+  "version": 1,
+  "exportedAt": "2026-12-20T00:00:00.000Z",
+  "data": {
+    "entries": [
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 100.0,
+        "sets": 3,
+        "reps": 8,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-11-23",
+        "createdAt": "2026-11-23T09:00:00.000Z",
+        "completedAt": "2026-11-23T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ラットプルダウン",
+        "weightKg": 55.0,
+        "sets": 3,
+        "reps": 8,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-11-23",
+        "createdAt": "2026-11-23T10:00:00.000Z",
+        "completedAt": "2026-11-23T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ベンチプレス",
+        "weightKg": 60.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-11-23",
+        "createdAt": "2026-11-23T11:00:00.000Z",
+        "completedAt": "2026-11-23T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "スクワット",
+        "weightKg": 80.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-11-23",
+        "createdAt": "2026-11-23T12:00:00.000Z",
+        "completedAt": "2026-11-23T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-24",
+        "createdAt": "2026-11-24T07:30:00.000Z",
+        "completedAt": "2026-11-24T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-24",
+        "createdAt": "2026-11-24T08:30:00.000Z",
+        "completedAt": "2026-11-24T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ストレッチ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-24",
+        "createdAt": "2026-11-24T09:30:00.000Z",
+        "completedAt": "2026-11-24T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-24",
+        "createdAt": "2026-11-24T10:30:00.000Z",
+        "completedAt": "2026-11-24T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "スクワット",
+        "weightKg": 80.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-26",
+        "createdAt": "2026-11-26T09:00:00.000Z",
+        "completedAt": "2026-11-26T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ラットプルダウン",
+        "weightKg": 55.0,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-26",
+        "createdAt": "2026-11-26T10:00:00.000Z",
+        "completedAt": "2026-11-26T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "バーベルロー",
+        "weightKg": 50.0,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-26",
+        "createdAt": "2026-11-26T11:00:00.000Z",
+        "completedAt": "2026-11-26T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 35.0,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-26",
+        "createdAt": "2026-11-26T12:00:00.000Z",
+        "completedAt": "2026-11-26T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-28",
+        "createdAt": "2026-11-28T07:30:00.000Z",
+        "completedAt": "2026-11-28T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-28",
+        "createdAt": "2026-11-28T08:30:00.000Z",
+        "completedAt": "2026-11-28T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-28",
+        "createdAt": "2026-11-28T09:30:00.000Z",
+        "completedAt": "2026-11-28T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ストレッチ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-11-28",
+        "createdAt": "2026-11-28T10:30:00.000Z",
+        "completedAt": "2026-11-28T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 102.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-11-30",
+        "createdAt": "2026-11-30T09:00:00.000Z",
+        "completedAt": "2026-11-30T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 37.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-11-30",
+        "createdAt": "2026-11-30T10:00:00.000Z",
+        "completedAt": "2026-11-30T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ベンチプレス",
+        "weightKg": 62.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-11-30",
+        "createdAt": "2026-11-30T11:00:00.000Z",
+        "completedAt": "2026-11-30T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "バーベルロー",
+        "weightKg": 52.5,
+        "sets": 3,
+        "reps": 8,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-11-30",
+        "createdAt": "2026-11-30T12:00:00.000Z",
+        "completedAt": "2026-11-30T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-01",
+        "createdAt": "2026-12-01T07:30:00.000Z",
+        "completedAt": "2026-12-01T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-01",
+        "createdAt": "2026-12-01T08:30:00.000Z",
+        "completedAt": "2026-12-01T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-01",
+        "createdAt": "2026-12-01T09:30:00.000Z",
+        "completedAt": "2026-12-01T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-01",
+        "createdAt": "2026-12-01T10:30:00.000Z",
+        "completedAt": "2026-12-01T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ベンチプレス",
+        "weightKg": 62.5,
+        "sets": 3,
+        "reps": 8,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-03",
+        "createdAt": "2026-12-03T09:00:00.000Z",
+        "completedAt": "2026-12-03T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "スクワット",
+        "weightKg": 82.5,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-03",
+        "createdAt": "2026-12-03T10:00:00.000Z",
+        "completedAt": "2026-12-03T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "バーベルロー",
+        "weightKg": 52.5,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-03",
+        "createdAt": "2026-12-03T11:00:00.000Z",
+        "completedAt": "2026-12-03T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 37.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-03",
+        "createdAt": "2026-12-03T12:00:00.000Z",
+        "completedAt": "2026-12-03T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-05",
+        "createdAt": "2026-12-05T07:30:00.000Z",
+        "completedAt": "2026-12-05T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-05",
+        "createdAt": "2026-12-05T08:30:00.000Z",
+        "completedAt": "2026-12-05T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-05",
+        "createdAt": "2026-12-05T09:30:00.000Z",
+        "completedAt": "2026-12-05T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-05",
+        "createdAt": "2026-12-05T10:30:00.000Z",
+        "completedAt": "2026-12-05T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "スクワット",
+        "weightKg": 85.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-07",
+        "createdAt": "2026-12-07T09:00:00.000Z",
+        "completedAt": "2026-12-07T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ラットプルダウン",
+        "weightKg": 60.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-07",
+        "createdAt": "2026-12-07T10:00:00.000Z",
+        "completedAt": "2026-12-07T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 40.0,
+        "sets": 3,
+        "reps": 8,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-07",
+        "createdAt": "2026-12-07T11:00:00.000Z",
+        "completedAt": "2026-12-07T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 105.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-07",
+        "createdAt": "2026-12-07T12:00:00.000Z",
+        "completedAt": "2026-12-07T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-08",
+        "createdAt": "2026-12-08T07:30:00.000Z",
+        "completedAt": "2026-12-08T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-08",
+        "createdAt": "2026-12-08T08:30:00.000Z",
+        "completedAt": "2026-12-08T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ストレッチ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-08",
+        "createdAt": "2026-12-08T09:30:00.000Z",
+        "completedAt": "2026-12-08T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-08",
+        "createdAt": "2026-12-08T10:30:00.000Z",
+        "completedAt": "2026-12-08T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ラットプルダウン",
+        "weightKg": 60.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-12-10",
+        "createdAt": "2026-12-10T09:00:00.000Z",
+        "completedAt": "2026-12-10T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 105.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-12-10",
+        "createdAt": "2026-12-10T10:00:00.000Z",
+        "completedAt": "2026-12-10T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 40.0,
+        "sets": 3,
+        "reps": 8,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-12-10",
+        "createdAt": "2026-12-10T11:00:00.000Z",
+        "completedAt": "2026-12-10T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "バーベルロー",
+        "weightKg": 55.0,
+        "sets": 3,
+        "reps": 10,
+        "condition": 5,
+        "status": "done",
+        "localDate": "2026-12-10",
+        "createdAt": "2026-12-10T12:00:00.000Z",
+        "completedAt": "2026-12-10T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-12",
+        "createdAt": "2026-12-12T07:30:00.000Z",
+        "completedAt": "2026-12-12T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-12",
+        "createdAt": "2026-12-12T08:30:00.000Z",
+        "completedAt": "2026-12-12T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-12",
+        "createdAt": "2026-12-12T09:30:00.000Z",
+        "completedAt": "2026-12-12T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-12",
+        "createdAt": "2026-12-12T10:30:00.000Z",
+        "completedAt": "2026-12-12T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 107.5,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-14",
+        "createdAt": "2026-12-14T09:00:00.000Z",
+        "completedAt": "2026-12-14T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ラットプルダウン",
+        "weightKg": 62.5,
+        "sets": 3,
+        "reps": 8,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-14",
+        "createdAt": "2026-12-14T10:00:00.000Z",
+        "completedAt": "2026-12-14T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 42.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-14",
+        "createdAt": "2026-12-14T11:00:00.000Z",
+        "completedAt": "2026-12-14T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ベンチプレス",
+        "weightKg": 67.5,
+        "sets": 3,
+        "reps": 12,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-14",
+        "createdAt": "2026-12-14T12:00:00.000Z",
+        "completedAt": "2026-12-14T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腹筋",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-15",
+        "createdAt": "2026-12-15T07:30:00.000Z",
+        "completedAt": "2026-12-15T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-15",
+        "createdAt": "2026-12-15T08:30:00.000Z",
+        "completedAt": "2026-12-15T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ストレッチ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 10,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-15",
+        "createdAt": "2026-12-15T09:30:00.000Z",
+        "completedAt": "2026-12-15T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 3,
+        "status": "done",
+        "localDate": "2026-12-15",
+        "createdAt": "2026-12-15T10:30:00.000Z",
+        "completedAt": "2026-12-15T10:50:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "デッドリフト",
+        "weightKg": 107.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-17",
+        "createdAt": "2026-12-17T09:00:00.000Z",
+        "completedAt": "2026-12-17T09:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "バーベルロー",
+        "weightKg": 57.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-17",
+        "createdAt": "2026-12-17T10:00:00.000Z",
+        "completedAt": "2026-12-17T10:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "スクワット",
+        "weightKg": 87.5,
+        "sets": 3,
+        "reps": 10,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-17",
+        "createdAt": "2026-12-17T11:00:00.000Z",
+        "completedAt": "2026-12-17T11:40:00.000Z"
+      },
+      {
+        "scene": "gym",
+        "exercise": "ショルダープレス",
+        "weightKg": 42.5,
+        "sets": 3,
+        "reps": 8,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-17",
+        "createdAt": "2026-12-17T12:00:00.000Z",
+        "completedAt": "2026-12-17T12:40:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ヨガ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-19",
+        "createdAt": "2026-12-19T07:30:00.000Z",
+        "completedAt": "2026-12-19T07:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "懸垂",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-19",
+        "createdAt": "2026-12-19T08:30:00.000Z",
+        "completedAt": "2026-12-19T08:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "腕立て伏せ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 20,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-19",
+        "createdAt": "2026-12-19T09:30:00.000Z",
+        "completedAt": "2026-12-19T09:50:00.000Z"
+      },
+      {
+        "scene": "home",
+        "exercise": "ストレッチ",
+        "weightKg": null,
+        "sets": 3,
+        "reps": 15,
+        "condition": 4,
+        "status": "done",
+        "localDate": "2026-12-19",
+        "createdAt": "2026-12-19T10:30:00.000Z",
+        "completedAt": "2026-12-19T10:50:00.000Z"
+      }
+    ],
+    "conditions": [
+      {
+        "value": 3,
+        "localDate": "2026-11-23",
+        "createdAt": "2026-11-23T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-11-24",
+        "createdAt": "2026-11-24T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-11-26",
+        "createdAt": "2026-11-26T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-11-28",
+        "createdAt": "2026-11-28T08:00:00.000Z"
+      },
+      {
+        "value": 5,
+        "localDate": "2026-11-30",
+        "createdAt": "2026-11-30T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-01",
+        "createdAt": "2026-12-01T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-03",
+        "createdAt": "2026-12-03T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-05",
+        "createdAt": "2026-12-05T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-07",
+        "createdAt": "2026-12-07T08:00:00.000Z"
+      },
+      {
+        "value": 3,
+        "localDate": "2026-12-08",
+        "createdAt": "2026-12-08T08:00:00.000Z"
+      },
+      {
+        "value": 5,
+        "localDate": "2026-12-10",
+        "createdAt": "2026-12-10T08:00:00.000Z"
+      },
+      {
+        "value": 3,
+        "localDate": "2026-12-12",
+        "createdAt": "2026-12-12T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-14",
+        "createdAt": "2026-12-14T08:00:00.000Z"
+      },
+      {
+        "value": 3,
+        "localDate": "2026-12-15",
+        "createdAt": "2026-12-15T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-17",
+        "createdAt": "2026-12-17T08:00:00.000Z"
+      },
+      {
+        "value": 4,
+        "localDate": "2026-12-19",
+        "createdAt": "2026-12-19T08:00:00.000Z"
+      }
+    ],
+    "dailyMarks": [
+      {
+        "localDate": "2026-11-23",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-23",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-23",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-23",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-23",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-24",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-24",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-24",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-24",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-24",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-25",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-25",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-25",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-25",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-25",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-26",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-26",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-26",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-27",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-27",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-27",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-28",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-28",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-28",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-28",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-29",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-29",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-29",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-29",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-30",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-30",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-30",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-30",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-11-30",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-01",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-01",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-01",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-01",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-01",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-02",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-02",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-02",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-03",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-04",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-04",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-04",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-04",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-05",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-06",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-06",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-06",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-06",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-07",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-07",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-07",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-07",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-08",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-08",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-08",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-08",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-09",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-09",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-09",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-09",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-09",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-10",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-10",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-10",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-11",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-11",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-12",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-12",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-12",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-12",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-12",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-13",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-14",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-14",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-14",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-15",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-15",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-15",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-15",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-16",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-16",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-16",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-16",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-17",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-18",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-18",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-18",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-18",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-18",
+        "item": "food",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-19",
+        "item": "posture",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-19",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-19",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-19",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-19",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-20",
+        "item": "breathing",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-20",
+        "item": "walking",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-20",
+        "item": "water",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-20",
+        "item": "sleep",
+        "done": true
+      },
+      {
+        "localDate": "2026-12-20",
+        "item": "food",
+        "done": true
+      }
+    ],
+    "bodyMeasures": [
+      {
+        "weightKg": 72.8,
+        "heightCm": 182,
+        "localDate": "2026-11-29",
+        "createdAt": "2026-11-29T07:00:00.000Z"
+      },
+      {
+        "weightKg": 72.5,
+        "heightCm": null,
+        "localDate": "2026-12-06",
+        "createdAt": "2026-12-06T07:00:00.000Z"
+      },
+      {
+        "weightKg": 72.2,
+        "heightCm": null,
+        "localDate": "2026-12-13",
+        "createdAt": "2026-12-13T07:00:00.000Z"
+      },
+      {
+        "weightKg": 71.9,
+        "heightCm": null,
+        "localDate": "2026-12-20",
+        "createdAt": "2026-12-20T07:00:00.000Z"
+      }
+    ],
+    "settings": {
+      "reminderMode": "daily",
+      "reminderTime": "08:00",
+      "reminderTimeDaily": "08:00",
+      "reminderTimeGym": "17:00",
+      "reminderTimeHome": "07:30",
+      "ageYears": 49,
+      "weightReminderDays": 7,
+      "heightReminderDays": 30
+    }
+  }
+}
