@@ -1,0 +1,1896 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Exercise Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf2e7;
+        --surface: #f8faf2;
+        --surface-2: #e2ebd6;
+        --text: #17301f;
+        --dim: #57705c;
+        --border: #c9d8bd;
+        --accent: #4c7a12;
+        --on-accent: #f6fbe9;
+        --amber: #b97a08;
+        --amber-soft: #f7e3b8;
+        --danger: #b3372a;
+        --radius: 18px;
+        --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e1f1a;
+          --surface: #17302a;
+          --surface-2: #1f4036;
+          --text: #f4f1e6;
+          --dim: #a8bfae;
+          --border: #2c4f43;
+          --accent: #b8e356;
+          --on-accent: #1c2b0e;
+          --amber: #f2b544;
+          --amber-soft: #4a3a17;
+          --danger: #ff9a8a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+      }
+      button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      button { font-family: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+      button:disabled { cursor: default; }
+      input, textarea { font-family: inherit; color: inherit; }
+      .font-display { font-family: var(--font-display); }
+      main { margin: 0 auto; width: 100%; max-width: 48rem; padding: 0 1rem 8rem; }
+      h2, h3, h4, h5, p { margin: 0; }
+      .dim { color: var(--dim); }
+      .small { font-size: 0.875rem; }
+      .xs { font-size: 0.75rem; }
+      .bold { font-weight: 700; }
+      .card { background: var(--surface); border-radius: var(--radius); padding: 1rem; }
+      .notice {
+        margin-top: 0.5rem; border-radius: var(--radius); background: var(--surface-2);
+        padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 700; line-height: 1.6;
+      }
+      .alert-bar {
+        margin-top: 0.5rem; display: flex; align-items: flex-start; gap: 0.5rem;
+        border-radius: var(--radius); background: var(--amber-soft); color: var(--amber);
+        padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 700; line-height: 1.6;
+      }
+      .alert-bar svg { flex-shrink: 0; margin-top: 2px; }
+      .error { margin-top: 0.5rem; font-size: 0.875rem; font-weight: 700; color: var(--danger); line-height: 1.6; }
+
+      /* header */
+      .today-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 1.25rem 0 0.5rem; }
+      .today-date { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; }
+      .streak-pill {
+        display: flex; align-items: center; gap: 0.375rem; border-radius: 999px;
+        background: var(--amber-soft); color: var(--amber); padding: 0.5rem 0.875rem; flex-shrink: 0;
+      }
+      .streak-pill .num { font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; line-height: 1; }
+
+      .ring-card { margin-top: 1rem; display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem; }
+      .ring-wrap { position: relative; width: 6rem; height: 6rem; flex-shrink: 0; }
+      .ring-wrap svg { width: 6rem; height: 6rem; transform: rotate(-90deg); }
+      .ring-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .ring-center .big { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; line-height: 1; }
+      .ring-center .total { font-size: 1rem; color: var(--dim); }
+
+      section.block { margin-top: 2.5rem; }
+      section.block.first { margin-top: 2rem; }
+      .step-head { display: flex; align-items: baseline; gap: 0.625rem; }
+      .step-num {
+        font-family: var(--font-display); display: flex; height: 2rem; width: 2rem; flex-shrink: 0;
+        align-self: center; align-items: center; justify-content: center; border-radius: 999px;
+        background: var(--accent); color: var(--on-accent); font-size: 1rem; font-weight: 900;
+      }
+      .step-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; }
+      .step-note { font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .section-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 900; }
+      .page-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 900; padding-top: 1.25rem; }
+
+      .cond-grid { margin-top: 0.75rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+      .cond-btn {
+        display: flex; min-height: 6rem; flex-direction: column; align-items: center; justify-content: flex-end;
+        gap: 0.5rem; border-radius: var(--radius); padding: 0.75rem 0.25rem;
+        background: var(--surface); color: var(--dim);
+      }
+      .cond-btn.selected { background: var(--amber); color: #2b1d02; }
+      .cond-bars { display: flex; align-items: flex-end; gap: 3px; }
+      .cond-bars span { width: 5px; border-radius: 999px; background: var(--border); }
+      .cond-bars span.on { background: var(--amber); }
+      .cond-btn.selected .cond-bars span.on { background: #2b1d02; }
+      .cond-label { font-size: 13px; font-weight: 700; line-height: 1.25; }
+
+      .scene-toggle { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; border-radius: 999px; background: var(--surface); padding: 0.375rem; }
+      .scene-btn {
+        display: flex; min-height: 3.5rem; align-items: center; justify-content: center; gap: 0.5rem;
+        border-radius: 999px; font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; color: var(--dim);
+      }
+      .scene-btn.selected { background: var(--accent); color: var(--on-accent); }
+
+      .chips { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .chip { min-height: 3rem; border-radius: 999px; padding: 0.625rem 1rem; font-size: 1rem; font-weight: 700; background: var(--surface); }
+      .chip.selected { background: var(--text); color: var(--bg); }
+
+      .custom-form { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+      .text-input {
+        min-height: 3rem; flex: 1; min-width: 0; border: 0; border-radius: 999px;
+        background: var(--surface); padding: 0 1rem; font-size: 1rem; outline: none;
+      }
+      .text-input::placeholder { color: var(--dim); }
+      .soft-btn { min-height: 3rem; flex-shrink: 0; border-radius: 999px; background: var(--surface-2); padding: 0 1.25rem; font-weight: 700; }
+
+      .weight-card { margin-top: 1rem; }
+      .weight-row { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .stepper-btn {
+        font-family: var(--font-display); min-height: 3.5rem; min-width: 3.5rem; border-radius: 999px;
+        background: var(--surface-2); padding: 0 0.5rem; font-size: 1rem; font-weight: 900;
+      }
+      .weight-input {
+        font-family: var(--font-display); width: 6rem; min-width: 0; border: 0; background: transparent;
+        text-align: center; font-size: 2.25rem; font-weight: 900; outline: none;
+      }
+      .big-btn {
+        font-family: var(--font-display); margin-top: 1rem; min-height: 4rem; width: 100%;
+        border-radius: 999px; background: var(--accent); color: var(--on-accent);
+        font-size: 1.25rem; font-weight: 900; padding: 0.75rem 1rem;
+      }
+      .big-btn:disabled { opacity: 0.4; }
+      .big-btn.danger { background: var(--danger); color: #fff; }
+      .hint-center { margin-top: 0.5rem; text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--amber); }
+
+      .pending-empty { margin-top: 0.75rem; padding: 1.25rem 1rem; text-align: center; font-size: 0.875rem; color: var(--dim); line-height: 1.7; }
+      .pending-card { margin-top: 0.75rem; }
+      .pending-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+      .pending-title { font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; }
+      .pending-title .kg { color: var(--accent); }
+      .icon-btn {
+        display: flex; min-height: 2.75rem; width: 2.75rem; flex-shrink: 0; align-items: center; justify-content: center;
+        border-radius: 999px; background: var(--surface-2); color: var(--dim);
+      }
+      .delete-confirm { display: flex; flex-shrink: 0; gap: 0.375rem; }
+      .delete-btn { min-height: 2.75rem; border-radius: 999px; background: var(--danger); padding: 0 0.875rem; font-size: 0.875rem; font-weight: 700; color: #fff; }
+      .count-row { margin-top: 0.75rem; display: flex; gap: 1rem; }
+      .count-stepper { flex: 1; }
+      .count-label { text-align: center; font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .count-controls { margin-top: 0.375rem; display: flex; align-items: center; justify-content: space-between; gap: 0.375rem; }
+      .count-btn { display: flex; height: 3.5rem; width: 3.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; background: var(--surface-2); }
+      .count-value { font-family: var(--font-display); font-size: 2.25rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .finish-btn {
+        font-family: var(--font-display); margin-top: 1rem; min-height: 3.5rem; width: 100%;
+        border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 1.125rem; font-weight: 900;
+      }
+
+      .daily-grid { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+      @media (min-width: 768px) { .daily-grid { grid-template-columns: repeat(3, 1fr); } }
+      .daily-tile {
+        position: relative; display: flex; min-height: 7rem; flex-direction: column; align-items: flex-start;
+        justify-content: space-between; border-radius: var(--radius); padding: 1rem; text-align: left; background: var(--surface);
+      }
+      .daily-tile.done { background: var(--accent); color: var(--on-accent); }
+      .daily-tile .label { font-family: var(--font-display); display: block; font-size: 1.125rem; font-weight: 900; line-height: 1.25; }
+      .daily-tile .hint { margin-top: 0.125rem; display: block; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .daily-tile.done .hint { color: inherit; }
+      .daily-check {
+        position: absolute; right: 0.75rem; top: 0.75rem; display: flex; height: 1.5rem; width: 1.5rem;
+        align-items: center; justify-content: center; border-radius: 999px; background: var(--on-accent); color: var(--accent);
+      }
+
+      .body-form { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+      .body-field { display: flex; flex: 1; min-width: 0; align-items: center; gap: 0.25rem; border-radius: 999px; background: var(--surface); padding: 0 1rem; }
+      .body-field input { min-height: 3.5rem; width: 100%; min-width: 0; border: 0; background: transparent; font-size: 1.125rem; font-weight: 700; outline: none; }
+      .body-field input::placeholder { color: var(--dim); }
+      .body-field .unit { flex-shrink: 0; font-weight: 700; color: var(--dim); }
+      .body-submit { font-family: var(--font-display); min-height: 3.5rem; flex-shrink: 0; border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: 0 1.25rem; font-size: 1rem; font-weight: 900; }
+
+      /* timeline */
+      .filter-row { margin-top: 1rem; display: flex; gap: 0.5rem; }
+      .filter-btn { font-family: var(--font-display); min-height: 3rem; flex: 1; border-radius: 999px; font-size: 1rem; font-weight: 900; background: var(--surface); color: var(--dim); }
+      .filter-btn.selected { background: var(--text); color: var(--bg); }
+      .empty-card { margin-top: 2rem; padding: 2.5rem 1.25rem; text-align: center; }
+      .empty-card .go-btn { font-family: var(--font-display); margin-top: 1.25rem; min-height: 3.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); padding: 0 1.75rem; font-size: 1rem; font-weight: 900; }
+      .day-group { margin-top: 1.75rem; }
+      .day-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.625rem; }
+      .day-date { font-family: var(--font-display); font-size: 1.125rem; font-weight: 900; }
+      .day-date .today-mark { color: var(--accent); }
+      .day-cond { font-size: 0.875rem; font-weight: 700; color: var(--amber); }
+      .day-daily { margin-top: 0.25rem; font-size: 0.875rem; color: var(--dim); }
+      .tl-card { margin-top: 0.625rem; }
+      .tl-row { display: flex; align-items: center; gap: 0.75rem; }
+      .tl-icon { display: flex; height: 2.75rem; width: 2.75rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; background: var(--surface-2); color: var(--accent); }
+      .tl-main { min-width: 0; flex: 1; }
+      .tl-name { font-family: var(--font-display); font-size: 1rem; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tl-sub { font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .tl-sub .unfinished { color: var(--amber); }
+      .tl-complete-btn { margin-top: 0.75rem; min-height: 3rem; width: 100%; border-radius: 999px; background: var(--surface-2); font-weight: 700; }
+      .edit-form { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+      .edit-name { min-height: 3rem; width: 100%; border: 0; border-radius: 1rem; background: var(--surface-2); padding: 0 1rem; font-weight: 700; outline: none; }
+      .edit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .edit-field { border-radius: 1rem; background: var(--surface-2); padding: 0.375rem 0.75rem; }
+      .edit-field span { display: block; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .edit-field input { min-height: 2.25rem; width: 100%; min-width: 0; border: 0; background: transparent; font-size: 1.125rem; font-weight: 700; outline: none; }
+      .edit-actions { display: flex; gap: 0.5rem; }
+      .edit-save { font-family: var(--font-display); min-height: 3rem; flex: 1; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 900; }
+      .edit-save:disabled { opacity: 0.5; }
+      .edit-cancel { min-height: 3rem; border-radius: 999px; background: var(--surface-2); padding: 0 1.25rem; font-weight: 700; }
+
+      /* review */
+      .stat-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.625rem; }
+      .stat-card { border-radius: var(--radius); background: var(--surface); padding: 1rem; text-align: center; }
+      .stat-card.accent { background: var(--amber-soft); }
+      .stat-value { font-family: var(--font-display); font-size: 1.875rem; font-weight: 900; line-height: 1; }
+      .stat-card.accent .stat-value { color: var(--amber); }
+      .stat-label { margin-top: 0.375rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .chart-card { margin-top: 0.75rem; }
+      .chart-title { font-family: var(--font-display); font-size: 1rem; font-weight: 900; }
+      .chart-title .sub { margin-left: 0.5rem; font-size: 0.875rem; color: var(--dim); }
+      .chart-box { margin-top: 0.5rem; }
+      .chart-box svg { display: block; width: 100%; }
+      .chart-legend { margin-top: 0.375rem; display: flex; gap: 1rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); flex-wrap: wrap; }
+      .legend-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: 0.3rem; vertical-align: -1px; }
+      .week-bars { margin-top: 0.75rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 0.5rem; }
+      .week-day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; }
+      .week-count { font-size: 0.75rem; font-weight: 900; color: var(--accent); }
+      .week-track { display: flex; height: 5rem; width: 100%; max-width: 2.25rem; align-items: flex-end; border-radius: 0.5rem; background: var(--surface-2); }
+      .week-fill { width: 100%; border-radius: 0.5rem; background: var(--accent); transition: height 0.4s; }
+      .week-date { font-size: 11px; font-weight: 700; color: var(--dim); }
+
+      /* settings */
+      .settings-h { font-family: var(--font-display); margin-top: 2rem; font-size: 1.125rem; font-weight: 900; }
+      .settings-h.first { margin-top: 1.5rem; }
+      .age-field { margin-top: 0.75rem; display: flex; min-height: 4rem; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0 1.25rem; }
+      .age-field input { font-family: var(--font-display); width: 6rem; border: 0; background: transparent; text-align: right; font-size: 1.5rem; font-weight: 900; outline: none; }
+      .age-field input::placeholder { font-size: 1rem; color: var(--dim); }
+      .note-text { margin-top: 0.5rem; font-size: 0.75rem; line-height: 1.7; color: var(--dim); }
+      .note-text.md { font-size: 0.875rem; }
+      .mode-list { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.625rem; }
+      .mode-btn { display: flex; min-height: 4rem; width: 100%; align-items: center; justify-content: space-between; border-radius: var(--radius); padding: 0.75rem 1.25rem; text-align: left; background: var(--surface); }
+      .mode-btn.selected { background: var(--accent); color: var(--on-accent); }
+      .mode-btn.danger-selected { background: var(--danger); color: #fff; }
+      .mode-btn .mode-label { font-family: var(--font-display); display: block; font-size: 1.125rem; font-weight: 900; line-height: 1.25; }
+      .mode-btn .mode-note { font-size: 0.875rem; font-weight: 700; color: var(--dim); }
+      .mode-btn.selected .mode-note, .mode-btn.danger-selected .mode-note { color: inherit; }
+      .time-field { margin-top: 0.75rem; display: flex; min-height: 4rem; align-items: center; justify-content: space-between; padding: 0 1.25rem; }
+      .time-field input { font-family: var(--font-display); border: 0; background: transparent; font-size: 1.5rem; font-weight: 900; outline: none; }
+      .freq-card { margin-top: 0.75rem; }
+      .freq-chips { margin-top: 0.625rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .freq-chip { min-height: 3rem; border-radius: 999px; padding: 0.625rem 1rem; font-weight: 700; background: var(--surface-2); color: var(--dim); }
+      .freq-chip.selected { background: var(--accent); color: var(--on-accent); }
+      .freq-status { margin-top: 0.625rem; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .freq-status.due { color: var(--amber); }
+
+      .transfer { margin-top: 2.5rem; }
+      .export-row { margin-top: 0.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
+      .export-btn { font-family: var(--font-display); display: flex; min-height: 3.5rem; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; padding: 0 0.75rem; font-size: 1rem; font-weight: 900; background: var(--surface); }
+      .export-btn.primary { background: var(--accent); color: var(--on-accent); }
+      .sample-btn { font-family: var(--font-display); margin-top: 0.625rem; display: flex; min-height: 3.5rem; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; background: var(--amber-soft); color: var(--amber); padding: 0 0.75rem; font-size: 1rem; font-weight: 900; }
+      .json-area { margin-top: 0.625rem; width: 100%; border: 0; border-radius: var(--radius); background: var(--surface); padding: 0.75rem; font-family: ui-monospace, monospace; font-size: 0.75rem; line-height: 1.6; outline: none; resize: vertical; }
+      .json-area::placeholder { font-family: var(--font-body); font-size: 0.875rem; color: var(--dim); }
+      .wide-soft-btn { font-family: var(--font-display); margin-top: 0.625rem; display: flex; min-height: 3.5rem; width: 100%; align-items: center; justify-content: center; gap: 0.5rem; border-radius: 999px; background: var(--surface); padding: 0 0.75rem; font-size: 1rem; font-weight: 900; }
+      .wide-soft-btn.alt { background: var(--surface-2); }
+      .wide-soft-btn:disabled { opacity: 0.4; }
+      .import-preview { margin-top: 1rem; }
+      .import-actions { margin-top: 1rem; display: flex; gap: 0.625rem; }
+      .import-confirm { font-family: var(--font-display); min-height: 3.5rem; flex: 1; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 1rem; font-weight: 900; padding: 0 0.75rem; }
+      .import-confirm.danger { background: var(--danger); color: #fff; }
+      .import-cancel { min-height: 3.5rem; flex-shrink: 0; border-radius: 999px; background: var(--surface-2); padding: 0 1.25rem; font-weight: 700; }
+      .warn-box { margin-top: 0.75rem; border-radius: var(--radius); background: var(--amber-soft); color: var(--amber); padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 700; line-height: 1.6; }
+      .about-card { margin-top: 2rem; padding: 1.25rem; }
+      .about-card ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+      .about-card li { margin-top: 0.375rem; font-size: 0.875rem; line-height: 1.7; color: var(--dim); }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+      nav.bottom-nav {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+        border-top: 1px solid var(--border); background: var(--surface);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .nav-inner { margin: 0 auto; display: grid; max-width: 48rem; grid-template-columns: repeat(4, 1fr); }
+      .nav-btn { display: flex; min-height: 4rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; padding: 0.5rem 0; font-size: 0.75rem; font-weight: 700; color: var(--dim); }
+      .nav-btn.selected { color: var(--accent); }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="main"></main>
+    <nav class="bottom-nav" aria-label="画面切り替え">
+      <div class="nav-inner" id="nav-inner"></div>
+    </nav>
+    <script>
+      "use strict";
+      /* Exercise Management — 静的ページ版。
+         記録はこのブラウザの localStorage に保存され、開き直しても残る。
+         JSONエクスポート/インポートでバックアップや引っ越しができる。 */
+
+      var STORAGE_KEY = "exercise-management-v1";
+
+      var CONDITIONS = [
+        { value: 1, label: "しんどい" },
+        { value: 2, label: "疲れ気味" },
+        { value: 3, label: "普通" },
+        { value: 4, label: "良い" },
+        { value: 5, label: "絶好調" }
+      ];
+      var DAILY_ITEMS = [
+        { key: "posture", label: "姿勢", hint: "背筋を伸ばす", icon: "person" },
+        { key: "breathing", label: "呼吸", hint: "深く、ゆっくり", icon: "wind" },
+        { key: "walking", label: "歩き方", hint: "かかとから着地", icon: "footprints" },
+        { key: "water", label: "水分", hint: "こまめに飲む", icon: "droplet" },
+        { key: "sleep", label: "睡眠", hint: "質を意識する", icon: "moon" },
+        { key: "food", label: "食事の意識", hint: "よく噛む・腹八分", icon: "salad" }
+      ];
+      var GYM_PRESETS = ["ベンチプレス", "スクワット", "デッドリフト", "ラットプルダウン", "ショルダープレス", "ローイング"];
+      var HOME_PRESETS = ["ストレッチ", "腕立て伏せ", "自重スクワット", "プランク（秒）", "腹筋", "懸垂"];
+      var MEASURE_FREQUENCIES = [
+        { days: null, label: "オフ" },
+        { days: 1, label: "毎日" },
+        { days: 7, label: "週1回" },
+        { days: 14, label: "2週に1回" },
+        { days: 30, label: "月1回" },
+        { days: 90, label: "3か月に1回" }
+      ];
+      var TABS = [
+        { key: "today", label: "今日", icon: "sun" },
+        { key: "timeline", label: "タイムライン", icon: "dumbbell" },
+        { key: "review", label: "振り返り", icon: "chart" },
+        { key: "settings", label: "設定", icon: "sliders" }
+      ];
+
+      var ICON_PATHS = {
+        flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+        bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+        scale: '<path d="M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0"/><path d="M12 9.5V7"/>',
+        dumbbell: '<path d="m14.4 14.4 4.6 4.6"/><path d="m18.7 21.5a2 2 0 1 1-2.8-2.8l-1.8 1.7a2 2 0 1 1-2.8-2.8l6.4-6.4a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.4 12.8a2 2 0 1 1-2.8-2.8l1.7-1.8a2 2 0 1 1-2.8-2.8l2.8-2.8a2 2 0 1 1 2.8 2.8l1.8-1.7a2 2 0 1 1 2.8 2.8z"/>',
+        home: '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+        chart: '<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',
+        sliders: '<path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        trash: '<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+        pencil: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
+        x: '<path d="M18 6 6 18M6 6l12 12"/>',
+        plus: '<path d="M12 5v14M5 12h14"/>',
+        minus: '<path d="M5 12h14"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+        upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
+        copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+        person: '<circle cx="12" cy="4.5" r="2"/><path d="M12 8v6"/><path d="m12 14-3 7M12 14l3 7"/><path d="m6.5 11 5.5-2 5.5 2"/>',
+        wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+        footprints: '<ellipse cx="8" cy="7.5" rx="3" ry="4.5" transform="rotate(-15 8 7.5)"/><ellipse cx="16" cy="16.5" rx="3" ry="4.5" transform="rotate(-15 16 16.5)"/>',
+        droplet: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        salad: '<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M7.5 12a3 3 0 0 1 2.5-4.5"/><path d="M12.5 12a3.2 3.2 0 0 1 1-6"/><path d="M17 12a3 3 0 0 0-2-4.2"/>'
+      };
+      function icon(name, size) {
+        var s = size || 24;
+        return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || "") + "</svg>";
+      }
+
+      /* ---------- utilities ---------- */
+      function pad2(n) { return String(n).padStart(2, "0"); }
+      function todayStr() {
+        var now = new Date();
+        return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+      }
+      function shiftDate(dateStr, days) {
+        var date = new Date(dateStr + "T00:00:00");
+        date.setDate(date.getDate() + days);
+        return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+      }
+      function formatDateJa(dateStr) {
+        var date = new Date(dateStr + "T00:00:00");
+        var weekday = ["日", "月", "火", "水", "木", "金", "土"][date.getDay()] || "";
+        return (date.getMonth() + 1) + "月" + date.getDate() + "日（" + weekday + "）";
+      }
+      function shortDate(dateStr) {
+        var date = new Date(dateStr + "T00:00:00");
+        return (date.getMonth() + 1) + "/" + date.getDate();
+      }
+      function fmtNum(value) {
+        return Number.isInteger(value) ? String(value) : String(Math.round(value * 10) / 10);
+      }
+      function conditionLabel(value) {
+        for (var i = 0; i < CONDITIONS.length; i++) if (CONDITIONS[i].value === value) return CONDITIONS[i].label;
+        return "";
+      }
+      function esc(text) {
+        return String(text == null ? "" : text)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function measureFrequencyLabel(days) {
+        for (var i = 0; i < MEASURE_FREQUENCIES.length; i++) if (MEASURE_FREQUENCIES[i].days === days) return MEASURE_FREQUENCIES[i].label;
+        return "";
+      }
+      function measureStatus(lastDate, intervalDays, today) {
+        if (intervalDays == null) return { due: false, lastDate: lastDate, nextDate: null };
+        if (lastDate == null) return { due: true, lastDate: null, nextDate: today };
+        var nextDate = shiftDate(lastDate, intervalDays);
+        return { due: today >= nextDate, lastDate: lastDate, nextDate: nextDate };
+      }
+
+      /* ---------- state ---------- */
+      function defaultSettings() {
+        return {
+          reminderMode: "daily",
+          reminderTime: "08:00",
+          reminderTimeDaily: "08:00",
+          reminderTimeGym: "17:00",
+          reminderTimeHome: "07:30",
+          ageYears: null,
+          weightReminderDays: 7,
+          heightReminderDays: 30
+        };
+      }
+      function emptyData() {
+        return { entries: [], conditions: [], dailyMarks: [], bodyMeasures: [], settings: defaultSettings(), nextId: 1 };
+      }
+      var storageOk = true;
+      function loadData() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return emptyData();
+          var parsed = JSON.parse(raw);
+          var data = emptyData();
+          if (Array.isArray(parsed.entries)) data.entries = parsed.entries;
+          if (Array.isArray(parsed.conditions)) data.conditions = parsed.conditions;
+          if (Array.isArray(parsed.dailyMarks)) data.dailyMarks = parsed.dailyMarks;
+          if (Array.isArray(parsed.bodyMeasures)) data.bodyMeasures = parsed.bodyMeasures;
+          if (parsed.settings && typeof parsed.settings === "object") {
+            data.settings = Object.assign(defaultSettings(), parsed.settings);
+          }
+          if (typeof parsed.nextId === "number") data.nextId = parsed.nextId;
+          return data;
+        } catch (e) {
+          storageOk = false;
+          return emptyData();
+        }
+      }
+      var data = loadData();
+      function saveData() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {
+          if (storageOk) {
+            storageOk = false;
+            ui.notice = "この環境ではブラウザ保存が使えないみたい。記録はこの画面を開いている間だけ残るよ。設定のJSONエクスポートで残してね。";
+          }
+        }
+      }
+      function newId() { return data.nextId++; }
+
+      var ui = {
+        tab: "today",
+        notice: "",
+        scene: "gym",
+        exercise: GYM_PRESETS[0],
+        weight: 20,
+        pendingCounts: {},
+        confirmDeleteId: null,
+        confirmDeleteBodyId: null,
+        editingId: null,
+        timelineFilter: "all",
+        reviewExercise: null,
+        selectedDate: null,
+        settingsDraft: null,
+        settingsError: "",
+        bodyError: "",
+        importText: "",
+        importFileName: "",
+        pendingImport: null,
+        importMode: "merge",
+        transferError: "",
+        transferResult: "",
+        exportText: ""
+      };
+
+      /* ---------- derived ---------- */
+      function sortedEntries() {
+        return data.entries.slice().sort(function (a, b) {
+          return b.localDate.localeCompare(a.localDate) || String(b.createdAt).localeCompare(String(a.createdAt)) || b.id - a.id;
+        });
+      }
+      function sortedBody() {
+        return data.bodyMeasures.slice().sort(function (a, b) {
+          return b.localDate.localeCompare(a.localDate) || String(b.createdAt).localeCompare(String(a.createdAt)) || b.id - a.id;
+        });
+      }
+      function conditionOn(dateStr) {
+        for (var i = 0; i < data.conditions.length; i++) if (data.conditions[i].localDate === dateStr) return data.conditions[i];
+        return null;
+      }
+      function dailyCountOn(dateStr) {
+        var count = 0;
+        DAILY_ITEMS.forEach(function (item) {
+          if (data.dailyMarks.some(function (m) { return m.localDate === dateStr && m.item === item.key && m.done; })) count++;
+        });
+        return count;
+      }
+      function calcStreak(today) {
+        var days = {};
+        data.entries.forEach(function (e) { days[e.localDate] = true; });
+        data.conditions.forEach(function (c) { days[c.localDate] = true; });
+        data.dailyMarks.forEach(function (m) { if (m.done) days[m.localDate] = true; });
+        data.bodyMeasures.forEach(function (b) { days[b.localDate] = true; });
+        var cursor = days[today] ? today : shiftDate(today, -1);
+        var count = 0;
+        while (days[cursor]) { count++; cursor = shiftDate(cursor, -1); }
+        return count;
+      }
+      function lastMeasureDates() {
+        var body = sortedBody();
+        var weight = body.length ? body[0].localDate : null;
+        var height = null;
+        for (var i = 0; i < body.length; i++) if (body[i].heightCm != null) { height = body[i].localDate; break; }
+        return { weight: weight, height: height };
+      }
+      function reminderMessage(today) {
+        var now = new Date();
+        var nowTime = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
+        var settings = data.settings;
+        var recordedToday = conditionOn(today) != null ||
+          data.entries.some(function (e) { return e.localDate === today; }) ||
+          dailyCountOn(today) > 0;
+        if (settings.reminderMode === "daily") {
+          if (nowTime >= settings.reminderTime && !recordedToday) {
+            return "今日の記録、まだだよ。コンディションだけでも押しておこう。";
+          }
+        }
+        if (settings.reminderMode === "scene") {
+          if (nowTime >= settings.reminderTimeDaily && dailyCountOn(today) === 0) {
+            return "日常の意識、今日はまだだよ。姿勢と呼吸からどうぞ。";
+          }
+          if (nowTime >= settings.reminderTimeGym &&
+              !data.entries.some(function (e) { return e.localDate === today && e.scene === "gym"; })) {
+            return "ジムの記録はどう？行かない日は家で軽くでも大丈夫。";
+          }
+          if (nowTime >= settings.reminderTimeHome &&
+              !data.entries.some(function (e) { return e.localDate === today && e.scene === "home"; })) {
+            return "家でストレッチや自重、少しだけどう？";
+          }
+        }
+        return "";
+      }
+      function measureMessages(today) {
+        var last = lastMeasureDates();
+        var messages = [];
+        var weight = measureStatus(last.weight, data.settings.weightReminderDays, today);
+        if (weight.due) {
+          messages.push(weight.lastDate
+            ? "体重を測る頃だよ。前回は" + formatDateJa(weight.lastDate) + "（" + measureFrequencyLabel(data.settings.weightReminderDays) + "ごと）。"
+            : "体重の記録がまだないよ。まずは一度測ってみよう（" + measureFrequencyLabel(data.settings.weightReminderDays) + "ごとにお知らせ）。");
+        }
+        var height = measureStatus(last.height, data.settings.heightReminderDays, today);
+        if (height.due) {
+          messages.push(height.lastDate
+            ? "身長を測る頃だよ。前回は" + formatDateJa(height.lastDate) + "（" + measureFrequencyLabel(data.settings.heightReminderDays) + "ごと）。"
+            : "身長の記録がまだないよ。体重と一緒に測ってみよう（" + measureFrequencyLabel(data.settings.heightReminderDays) + "ごとにお知らせ）。");
+        }
+        return messages;
+      }
+      function hasAnyRecord() {
+        return data.entries.length + data.conditions.length + data.dailyMarks.length + data.bodyMeasures.length > 0;
+      }
+
+      /* ---------- render: today ---------- */
+      function dailyRing(count, total) {
+        var radius = 40;
+        var circumference = 2 * Math.PI * radius;
+        var filled = total === 0 ? 0 : count / total;
+        return '<div class="ring-wrap" role="img" aria-label="日常の意識 ' + count + "/" + total + '">' +
+          '<svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="' + radius + '" fill="none" stroke="var(--border)" stroke-width="9"/>' +
+          '<circle cx="48" cy="48" r="' + radius + '" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" ' +
+          'stroke-dasharray="' + circumference + '" stroke-dashoffset="' + circumference * (1 - filled) + '"/></svg>' +
+          '<div class="ring-center"><span class="big">' + count + '<span class="total">/' + total + "</span></span></div></div>";
+      }
+      function stepHeading(step, title, note) {
+        return '<h2 class="step-head"><span class="step-num">' + step + '</span><span class="step-title">' + title +
+          '</span><span class="step-note">' + note + "</span></h2>";
+      }
+      function countStepper(entryId, field, label, value, min, max) {
+        return '<div class="count-stepper"><p class="count-label">' + label + '</p><div class="count-controls">' +
+          '<button type="button" class="count-btn" aria-label="' + label + 'を減らす" data-action="pending-step" data-id="' + entryId +
+          '" data-field="' + field + '" data-delta="-1" data-min="' + min + '" data-max="' + max + '">' + icon("minus", 24) + "</button>" +
+          '<span class="count-value">' + value + "</span>" +
+          '<button type="button" class="count-btn" aria-label="' + label + 'を増やす" data-action="pending-step" data-id="' + entryId +
+          '" data-field="' + field + '" data-delta="1" data-min="' + min + '" data-max="' + max + '">' + icon("plus", 24) + "</button>" +
+          "</div></div>";
+      }
+      function pendingCard(entry) {
+        var lastDone = sortedEntries().filter(function (e) { return e.exercise === entry.exercise && e.status === "done"; })[0];
+        if (!ui.pendingCounts[entry.id]) {
+          ui.pendingCounts[entry.id] = {
+            sets: lastDone && lastDone.sets != null ? lastDone.sets : 3,
+            reps: lastDone && lastDone.reps != null ? lastDone.reps : 10
+          };
+        }
+        var counts = ui.pendingCounts[entry.id];
+        var head = '<div class="pending-head"><div><h3 class="pending-title">' +
+          (entry.scene === "gym" ? "ジム" : "家") + "・" + esc(entry.exercise) +
+          (entry.weightKg != null ? '<span class="kg"> ' + fmtNum(entry.weightKg) + "kg</span>" : "") + "</h3>" +
+          '<p class="small dim" style="margin-top:0.125rem">' + formatDateJa(entry.localDate) +
+          (entry.condition != null ? "・コンディション " + conditionLabel(entry.condition) : "") + "</p></div>";
+        if (ui.confirmDeleteId === entry.id) {
+          head += '<span class="delete-confirm"><button type="button" class="delete-btn" data-action="delete-entry" data-id="' + entry.id + '">消す</button>' +
+            '<button type="button" class="icon-btn" aria-label="取り消しをやめる" data-action="cancel-delete">' + icon("x", 18) + "</button></span>";
+        } else {
+          head += '<button type="button" class="icon-btn" aria-label="' + esc(entry.exercise) + 'の運動前の記録を取り消す" data-action="ask-delete" data-id="' + entry.id + '">' + icon("trash", 18) + "</button>";
+        }
+        head += "</div>";
+        return '<article class="card pending-card">' + head +
+          '<div class="count-row">' +
+          countStepper(entry.id, "sets", "セット", counts.sets, 1, 50) +
+          countStepper(entry.id, "reps", "回数", counts.reps, 0, 1000) +
+          "</div>" +
+          '<button type="button" class="finish-btn" data-action="complete-entry" data-id="' + entry.id + '">終わった！記録する</button></article>';
+      }
+      function bodyMeasureCard(today) {
+        var body = sortedBody();
+        var latest = body[0];
+        var previous = body[1];
+        var html = '<section class="block" aria-label="体重と身長"><h2 class="section-title">体重・身長</h2>';
+        if (latest) {
+          var diff = previous ? latest.weightKg - previous.weightKg : null;
+          html += '<p class="small bold dim" style="margin-top:0.25rem">最新 ' + fmtNum(latest.weightKg) + "kg" +
+            (latest.heightCm != null ? "・" + fmtNum(latest.heightCm) + "cm" : "") +
+            "（" + formatDateJa(latest.localDate) + "）" +
+            (diff != null && diff !== 0
+              ? ' <span style="color:var(--accent)">前回から' + (diff > 0 ? "+" : "") + fmtNum(diff) + "kg</span>"
+              : "") + "</p>";
+        } else {
+          html += '<p class="small dim" style="margin-top:0.25rem">家で測ったら、ここに残しておこう。</p>';
+        }
+        html += '<form class="body-form" id="body-form">' +
+          '<label class="body-field"><input aria-label="体重（kg）" inputmode="decimal" placeholder="体重" id="body-weight" /><span class="unit">kg</span></label>' +
+          '<label class="body-field"><input aria-label="身長（cm、任意）" inputmode="decimal" placeholder="身長" id="body-height" /><span class="unit">cm</span></label>' +
+          '<button type="submit" class="body-submit">記録</button></form>';
+        if (ui.bodyError) html += '<p class="error">' + esc(ui.bodyError) + "</p>";
+        html += "</section>";
+        return html;
+      }
+      function renderToday(today) {
+        var streak = calcStreak(today);
+        var conditionToday = conditionOn(today);
+        var dailyCount = dailyCountOn(today);
+        var html = "";
+        html += '<header class="today-head"><div><p class="today-date">' + formatDateJa(today) + "</p>" +
+          '<p class="small dim" style="margin-top:0.25rem">強くなって、長く健康でいること</p></div>' +
+          '<div class="streak-pill">' + icon("flame", 18) + '<span class="num">' + streak + '日</span><span class="xs bold">継続</span></div></header>';
+
+        var reminder = reminderMessage(today);
+        if (reminder) html += '<p class="alert-bar">' + icon("bell", 18) + "<span>" + esc(reminder) + "</span></p>";
+        measureMessages(today).forEach(function (message) {
+          html += '<p class="alert-bar">' + icon("scale", 18) + "<span>" + esc(message) + "</span></p>";
+        });
+        if (ui.notice) html += '<p class="notice" role="status">' + esc(ui.notice) + "</p>";
+        if (!hasAnyRecord()) {
+          html += '<div class="card" style="margin-top:1rem;padding:1.25rem">' +
+            '<h2 class="section-title">まずは触ってみよう</h2>' +
+            '<p class="small dim" style="margin-top:0.375rem;line-height:1.7">記録はまだ空っぽ。サンプル（龍馬さんの想定：49歳・182cm・72kg、週4回・1日4種目、4週間分）を読み込むと、タイムラインやグラフの見え方がすぐ分かるよ。</p>' +
+            '<button type="button" class="sample-btn" data-action="load-sample">サンプルを読み込む</button></div>';
+        }
+
+        html += '<section class="card ring-card" aria-label="今日の日常の意識">' + dailyRing(dailyCount, DAILY_ITEMS.length) +
+          '<div><h2 class="section-title">今日の輪</h2>' +
+          '<p class="small dim" style="margin-top:0.25rem;line-height:1.7">日常の意識が芯。姿勢・呼吸・歩き方・水分・睡眠・食事。意識できたら、下のタイルを押すだけ。</p></div></section>';
+
+        /* Step 1 */
+        html += '<section class="block first" aria-label="今のコンディション">' + stepHeading(1, "今のコンディション", "まず、ここから") +
+          '<div class="cond-grid">';
+        CONDITIONS.forEach(function (c) {
+          var selected = conditionToday && conditionToday.value === c.value;
+          var bars = "";
+          for (var bar = 1; bar <= 5; bar++) {
+            bars += '<span class="' + (bar <= c.value ? "on" : "") + '" style="height:' + (6 + bar * 5) + 'px"></span>';
+          }
+          html += '<button type="button" class="cond-btn' + (selected ? " selected" : "") + '" aria-pressed="' + !!selected +
+            '" aria-label="コンディション ' + c.label + '" data-action="condition" data-value="' + c.value + '">' +
+            '<span class="cond-bars" aria-hidden="true">' + bars + '</span><span class="cond-label">' + c.label + "</span></button>";
+        });
+        html += "</div></section>";
+
+        /* Step 2 */
+        var presets = ui.scene === "gym" ? GYM_PRESETS : HOME_PRESETS;
+        var historyExercises = [];
+        sortedEntries().forEach(function (e) {
+          if (e.scene === ui.scene && presets.indexOf(e.exercise) === -1 && historyExercises.indexOf(e.exercise) === -1) {
+            historyExercises.push(e.exercise);
+          }
+        });
+        historyExercises = historyExercises.slice(0, 6);
+        var lastRecord = sortedEntries().filter(function (e) { return e.exercise === ui.exercise && e.status === "done"; })[0];
+
+        html += '<section class="block" aria-label="運動前の記録">' + stepHeading(2, "運動前に決める", "種目と重量") +
+          '<div class="scene-toggle" role="group" aria-label="場所">' +
+          '<button type="button" class="scene-btn' + (ui.scene === "gym" ? " selected" : "") + '" aria-pressed="' + (ui.scene === "gym") + '" data-action="scene" data-scene="gym">' + icon("dumbbell", 22) + "ジム</button>" +
+          '<button type="button" class="scene-btn' + (ui.scene === "home" ? " selected" : "") + '" aria-pressed="' + (ui.scene === "home") + '" data-action="scene" data-scene="home">' + icon("home", 22) + "家</button></div>";
+
+        html += '<div class="chips">';
+        presets.concat(historyExercises).forEach(function (name) {
+          html += '<button type="button" class="chip' + (ui.exercise === name ? " selected" : "") + '" aria-pressed="' + (ui.exercise === name) +
+            '" data-action="exercise" data-name="' + esc(name) + '">' + esc(name) + "</button>";
+        });
+        html += "</div>";
+
+        html += '<form class="custom-form" id="custom-exercise-form">' +
+          '<input class="text-input" aria-label="種目を自分で入力" placeholder="種目を自分で入力" id="custom-exercise" />' +
+          '<button type="submit" class="soft-btn">選ぶ</button></form>';
+
+        if (lastRecord) {
+          html += '<p class="small bold dim" style="margin-top:0.75rem">前回（' + formatDateJa(lastRecord.localDate) + "）：" +
+            (lastRecord.weightKg != null ? fmtNum(lastRecord.weightKg) + "kg × " : "") +
+            (lastRecord.reps != null ? lastRecord.reps : "-") + "回 × " + (lastRecord.sets != null ? lastRecord.sets : "-") + "セット</p>";
+        }
+
+        if (ui.scene === "gym") {
+          html += '<div class="card weight-card"><p class="small bold dim">重量（kg）</p><div class="weight-row">' +
+            '<button type="button" class="stepper-btn" aria-label="重量を5kg減らす" data-action="weight-step" data-delta="-5">-5</button>' +
+            '<button type="button" class="stepper-btn" aria-label="重量を2.5kg減らす" data-action="weight-step" data-delta="-2.5">-2.5</button>' +
+            '<input class="weight-input" aria-label="重量（kg）" inputmode="decimal" id="weight-input" value="' + fmtNum(ui.weight) + '" />' +
+            '<button type="button" class="stepper-btn" aria-label="重量を2.5kg増やす" data-action="weight-step" data-delta="2.5">+2.5</button>' +
+            '<button type="button" class="stepper-btn" aria-label="重量を5kg増やす" data-action="weight-step" data-delta="5">+5</button>' +
+            "</div></div>";
+        }
+
+        var canCreate = !!conditionToday && ui.exercise.trim() !== "";
+        html += '<button type="button" class="big-btn" data-action="create-entry"' + (canCreate ? "" : " disabled") + ">" +
+          esc(ui.exercise.trim() || "種目") + "を運動前に記録</button>";
+        if (!conditionToday) html += '<p class="hint-center">先に上のコンディションを押してね。それが最初の記録。</p>';
+        html += "</section>";
+
+        /* Step 3 */
+        var pending = sortedEntries().filter(function (e) { return e.status === "planned"; });
+        html += '<section class="block" aria-label="運動後の記録" id="pending-section">' + stepHeading(3, "運動後に仕上げる", "セットと回数");
+        if (pending.length === 0) {
+          html += '<p class="card pending-empty">運動前の記録がここに残るよ。終わったらセットと回数を足して仕上げよう。</p>';
+        } else {
+          pending.forEach(function (entry) { html += pendingCard(entry); });
+        }
+        html += "</section>";
+
+        /* Daily awareness */
+        html += '<section class="block" aria-label="日常の意識" style="margin-top:3rem">' +
+          '<h2 class="section-title">日常の意識 <span style="color:var(--accent)">' + dailyCount + "/6</span></h2>" +
+          '<p class="small dim" style="margin-top:0.25rem">ジムや家より、毎日の意識が芯。できたら押すだけ。</p>' +
+          '<div class="daily-grid">';
+        DAILY_ITEMS.forEach(function (item) {
+          var done = data.dailyMarks.some(function (m) { return m.localDate === today && m.item === item.key && m.done; });
+          html += '<button type="button" class="daily-tile' + (done ? " done" : "") + '" aria-pressed="' + done +
+            '" aria-label="' + item.label + 'を意識できた" data-action="daily" data-key="' + item.key + '">' +
+            icon(item.icon, 26) +
+            "<span><span class=\"label\">" + item.label + '</span><span class="hint">' + item.hint + "</span></span>" +
+            (done ? '<span class="daily-check">' + icon("check", 16) + "</span>" : "") + "</button>";
+        });
+        html += "</div></section>";
+
+        html += bodyMeasureCard(today);
+        return html;
+      }
+
+      /* ---------- render: timeline ---------- */
+      function timelineEntry(entry) {
+        var sceneIcon = entry.scene === "gym" ? "dumbbell" : "home";
+        var editing = ui.editingId === entry.id;
+        var html = '<article class="card tl-card"><div class="tl-row">' +
+          '<span class="tl-icon">' + icon(sceneIcon, 21) + "</span>" +
+          '<div class="tl-main"><h4 class="tl-name">' + esc(entry.exercise) + "</h4>" +
+          '<p class="tl-sub">';
+        if (entry.status === "done") {
+          html += (entry.weightKg != null ? fmtNum(entry.weightKg) + "kg × " : "") +
+            (entry.reps != null ? entry.reps : "-") + "回 × " + (entry.sets != null ? entry.sets : "-") + "セット";
+        } else {
+          html += "運動前" + (entry.weightKg != null ? "・" + fmtNum(entry.weightKg) + "kg" : "") +
+            '<span class="unfinished"> 未完了</span>';
+        }
+        html += "</p></div>" +
+          '<button type="button" class="icon-btn" aria-label="' + esc(entry.exercise) + 'を編集" aria-expanded="' + editing +
+          '" data-action="toggle-edit" data-id="' + entry.id + '">' + icon("pencil", 17) + "</button>";
+        if (ui.confirmDeleteId === entry.id) {
+          html += '<button type="button" class="delete-btn" data-action="delete-entry" data-id="' + entry.id + '">消す</button>';
+        } else {
+          html += '<button type="button" class="icon-btn" aria-label="' + esc(entry.exercise) + 'を削除" data-action="ask-delete" data-id="' + entry.id + '">' + icon("trash", 17) + "</button>";
+        }
+        html += "</div>";
+        if (entry.status === "planned" && !editing) {
+          html += '<button type="button" class="tl-complete-btn" data-action="go-today">セット・回数を入れる</button>';
+        }
+        if (editing) {
+          html += '<form class="edit-form" data-edit-form="' + entry.id + '">' +
+            '<input class="edit-name" aria-label="種目" name="exercise" value="' + esc(entry.exercise) + '" />' +
+            '<div class="edit-grid">' +
+            '<label class="edit-field"><span>重量kg</span><input aria-label="重量（kg）" inputmode="decimal" name="weightKg" value="' + (entry.weightKg != null ? entry.weightKg : "") + '" /></label>' +
+            '<label class="edit-field"><span>セット</span><input aria-label="セット" inputmode="numeric" name="sets" value="' + (entry.sets != null ? entry.sets : "") + '" /></label>' +
+            '<label class="edit-field"><span>回数</span><input aria-label="回数" inputmode="numeric" name="reps" value="' + (entry.reps != null ? entry.reps : "") + '" /></label>' +
+            '</div><div class="edit-actions">' +
+            '<button type="submit" class="edit-save">保存する</button>' +
+            '<button type="button" class="edit-cancel" data-action="toggle-edit" data-id="' + entry.id + '">やめる</button>' +
+            "</div></form>";
+        }
+        html += "</article>";
+        return html;
+      }
+      function bodyRow(row) {
+        var html = '<article class="card tl-card"><div class="tl-row">' +
+          '<span class="tl-icon">' + icon("person", 21) + "</span>" +
+          '<div class="tl-main"><h4 class="tl-name">体重 ' + fmtNum(row.weightKg) + "kg</h4>" +
+          (row.heightCm != null ? '<p class="tl-sub">身長 ' + fmtNum(row.heightCm) + "cm</p>" : "") + "</div>";
+        if (ui.confirmDeleteBodyId === row.id) {
+          html += '<button type="button" class="delete-btn" data-action="delete-body" data-id="' + row.id + '">消す</button>';
+        } else {
+          html += '<button type="button" class="icon-btn" aria-label="体重の記録を削除" data-action="ask-delete-body" data-id="' + row.id + '">' + icon("trash", 17) + "</button>";
+        }
+        html += "</div></article>";
+        return html;
+      }
+      function renderTimeline(today) {
+        var filter = ui.timelineFilter;
+        var entries = sortedEntries().filter(function (e) { return filter === "all" || e.scene === filter; });
+        var rows = entries.map(function (entry) {
+          return { kind: "entry", date: entry.localDate, createdAt: entry.createdAt, id: entry.id, entry: entry };
+        });
+        if (filter === "all") {
+          sortedBody().forEach(function (b) {
+            rows.push({ kind: "body", date: b.localDate, createdAt: b.createdAt, id: b.id, body: b });
+          });
+        }
+        rows.sort(function (a, b) {
+          return b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)) || b.id - a.id;
+        });
+        var groups = [];
+        var groupMap = {};
+        rows.forEach(function (row) {
+          if (!groupMap[row.date]) { groupMap[row.date] = []; groups.push(row.date); }
+          groupMap[row.date].push(row);
+        });
+
+        var html = '<section aria-label="タイムライン"><h2 class="page-title">タイムライン</h2>' +
+          '<p class="small dim" style="margin-top:0.25rem">ジムと家、ひとつの流れで見返す。</p>' +
+          '<div class="filter-row" role="group" aria-label="絞り込み">';
+        [["all", "全部"], ["gym", "ジム"], ["home", "家"]].forEach(function (pair) {
+          html += '<button type="button" class="filter-btn' + (filter === pair[0] ? " selected" : "") +
+            '" aria-pressed="' + (filter === pair[0]) + '" data-action="timeline-filter" data-filter="' + pair[0] + '">' + pair[1] + "</button>";
+        });
+        html += "</div>";
+
+        if (rows.length === 0) {
+          html += '<div class="card empty-card"><p class="bold">まだ記録がないよ。</p>' +
+            '<p class="small dim" style="margin-top:0.25rem">「今日」からコンディションを押すところが最初の一歩。</p>' +
+            '<button type="button" class="go-btn" data-action="go-today">今日の記録へ</button></div>';
+        }
+
+        groups.forEach(function (date) {
+          var condition = conditionOn(date);
+          var dailyDone = DAILY_ITEMS.filter(function (item) {
+            return data.dailyMarks.some(function (m) { return m.localDate === date && m.item === item.key && m.done; });
+          });
+          html += '<div class="day-group"><h3 class="day-head"><span class="day-date">' + formatDateJa(date) +
+            (date === today ? '<span class="today-mark"> 今日</span>' : "") + "</span>" +
+            (condition ? '<span class="day-cond">コンディション ' + conditionLabel(condition.value) + "</span>" : "") + "</h3>";
+          if (dailyDone.length > 0) {
+            html += '<p class="day-daily">日常の意識 ' + dailyDone.length + "/6：" +
+              dailyDone.map(function (i) { return i.label; }).join("・") + "</p>";
+          }
+          groupMap[date].forEach(function (row) {
+            html += row.kind === "entry" ? timelineEntry(row.entry) : bodyRow(row.body);
+          });
+          html += "</div>";
+        });
+        html += "</section>";
+        return html;
+      }
+
+      /* ---------- charts (hand-drawn SVG) ---------- */
+      function chartScales(points, width, height, padL, padR, padT, padB, min, max) {
+        var innerW = Math.max(10, width - padL - padR);
+        var innerH = Math.max(10, height - padT - padB);
+        var span = max - min || 1;
+        return {
+          x: function (i) { return points.length <= 1 ? padL + innerW / 2 : padL + (innerW * i) / (points.length - 1); },
+          y: function (v) { return padT + innerH - ((v - min) / span) * innerH; },
+          padL: padL, padR: padR, padT: padT, padB: padB, innerW: innerW, innerH: innerH
+        };
+      }
+      function xLabels(points, scales, height) {
+        var html = "";
+        var step = Math.max(1, Math.ceil(points.length / 6));
+        points.forEach(function (p, i) {
+          if (i % step !== 0 && i !== points.length - 1) return;
+          html += '<text x="' + scales.x(i) + '" y="' + (height - 4) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--dim)">' + shortDate(p.date) + "</text>";
+        });
+        return html;
+      }
+      function selectedLine(points, scales, height) {
+        if (!ui.selectedDate) return "";
+        for (var i = 0; i < points.length; i++) {
+          if (points[i].date === ui.selectedDate) {
+            return '<line x1="' + scales.x(i) + '" y1="' + scales.padT + '" x2="' + scales.x(i) + '" y2="' + (height - scales.padB) +
+              '" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7"/>';
+          }
+        }
+        return "";
+      }
+      function drawProgressChart(el, points) {
+        var width = el.clientWidth || 320;
+        var height = 224;
+        var repsValues = points.map(function (p) { return p.reps == null ? 0 : p.reps; });
+        var weightValues = points.filter(function (p) { return p.weight != null; }).map(function (p) { return p.weight; });
+        var repsMax = Math.max.apply(null, repsValues.concat([1]));
+        var wMin = weightValues.length ? Math.min.apply(null, weightValues) : 0;
+        var wMax = weightValues.length ? Math.max.apply(null, weightValues) : 1;
+        if (wMax - wMin < 5) { wMin = Math.max(0, wMin - 2.5); wMax = wMax + 2.5; }
+        var padL = 30, padR = weightValues.length ? 38 : 12, padT = 14, padB = 24;
+        var rs = chartScales(points, width, height, padL, padR, padT, padB, 0, repsMax);
+        var ws = chartScales(points, width, height, padL, padR, padT, padB, wMin, wMax);
+        var barW = Math.min(40, Math.max(8, (rs.innerW / Math.max(1, points.length)) * 0.55));
+        var html = '<svg viewBox="0 0 ' + width + " " + height + '" width="' + width + '" height="' + height + '" role="img">';
+        [0, 0.5, 1].forEach(function (f) {
+          var v = repsMax * f;
+          var y = rs.y(v);
+          html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (width - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>' +
+            '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + Math.round(v) + "</text>";
+          if (weightValues.length) {
+            var wv = wMin + (wMax - wMin) * f;
+            html += '<text x="' + (width - padR + 5) + '" y="' + (y + 4) + '" font-size="11" fill="var(--dim)">' + fmtNum(wv) + "</text>";
+          }
+        });
+        html += selectedLine(points, rs, height);
+        points.forEach(function (p, i) {
+          var v = p.reps == null ? 0 : p.reps;
+          var y = rs.y(v);
+          var base = rs.y(0);
+          html += '<rect x="' + (rs.x(i) - barW / 2) + '" y="' + y + '" width="' + barW + '" height="' + Math.max(0, base - y) +
+            '" rx="5" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="1.5"><title>' +
+            shortDate(p.date) + " " + v + "回" + (p.weight != null ? "・" + fmtNum(p.weight) + "kg" : "") + "</title></rect>";
+        });
+        var linePts = [];
+        points.forEach(function (p, i) { if (p.weight != null) linePts.push(rs.x(i) + "," + ws.y(p.weight)); });
+        if (linePts.length > 1) {
+          html += '<polyline points="' + linePts.join(" ") + '" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+        }
+        points.forEach(function (p, i) {
+          if (p.weight == null) return;
+          var sel = ui.selectedDate === p.date;
+          html += '<circle cx="' + rs.x(i) + '" cy="' + ws.y(p.weight) + '" r="' + (sel ? 7 : 4.5) + '" fill="var(--amber)" stroke="var(--surface)" stroke-width="2" ' +
+            'data-action="chart-point" data-date="' + p.date + '" style="cursor:pointer"><title>' + shortDate(p.date) + " " + fmtNum(p.weight) + "kg</title></circle>";
+        });
+        html += xLabels(points, rs, height);
+        html += "</svg>";
+        el.innerHTML = html;
+      }
+      function drawLineChart(el, points, options) {
+        var width = el.clientWidth || 320;
+        var height = options.height || 176;
+        var values = points.map(function (p) { return p.value; });
+        var min = options.min != null ? options.min : Math.min.apply(null, values);
+        var max = options.max != null ? options.max : Math.max.apply(null, values);
+        if (options.padRange && max - min < options.padRange) {
+          var mid = (max + min) / 2;
+          min = mid - options.padRange / 2;
+          max = mid + options.padRange / 2;
+        }
+        if (max === min) { max = min + 1; }
+        var padL = options.padL || 34, padR = 16, padT = 14, padB = 24;
+        var s = chartScales(points, width, height, padL, padR, padT, padB, min, max);
+        var ticks = options.ticks || [min, (min + max) / 2, max];
+        var html = '<svg viewBox="0 0 ' + width + " " + height + '" width="' + width + '" height="' + height + '" role="img">';
+        ticks.forEach(function (v) {
+          var y = s.y(v);
+          var label = options.tickLabel ? options.tickLabel(v) : fmtNum(v);
+          html += '<line x1="' + padL + '" y1="' + y + '" x2="' + (width - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-width="1"/>' +
+            '<text x="' + (padL - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="var(--dim)">' + esc(label) + "</text>";
+        });
+        html += selectedLine(points, s, height);
+        if (points.length > 1) {
+          var pts = points.map(function (p, i) { return s.x(i) + "," + s.y(p.value); }).join(" ");
+          html += '<polyline points="' + pts + '" fill="none" stroke="' + options.color + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+        }
+        points.forEach(function (p, i) {
+          var sel = ui.selectedDate === p.date;
+          html += '<circle cx="' + s.x(i) + '" cy="' + s.y(p.value) + '" r="' + (sel ? 7 : 4.5) + '" fill="' + options.color + '" stroke="var(--surface)" stroke-width="2" ' +
+            'data-action="chart-point" data-date="' + p.date + '" style="cursor:pointer"><title>' + shortDate(p.date) + " " + esc(options.pointLabel ? options.pointLabel(p.value) : fmtNum(p.value)) + "</title></circle>";
+        });
+        html += xLabels(points, s, height);
+        html += "</svg>";
+        el.innerHTML = html;
+      }
+      function drawCharts() {
+        document.querySelectorAll("[data-chart]").forEach(function (el) {
+          var kind = el.getAttribute("data-chart");
+          var points = JSON.parse(el.getAttribute("data-points") || "[]");
+          if (!points.length) return;
+          if (kind === "progress") drawProgressChart(el, points);
+          else if (kind === "condition") {
+            drawLineChart(el, points, {
+              color: "var(--amber)", min: 1, max: 5, ticks: [1, 2, 3, 4, 5], padL: 58,
+              tickLabel: function (v) { return conditionLabel(v); },
+              pointLabel: function (v) { return conditionLabel(v); }
+            });
+          } else if (kind === "body") {
+            drawLineChart(el, points, {
+              color: "var(--accent)", padRange: 2, padL: 52,
+              tickLabel: function (v) { return fmtNum(v) + "kg"; },
+              pointLabel: function (v) { return fmtNum(v) + "kg"; }
+            });
+          }
+        });
+      }
+
+      /* ---------- render: review ---------- */
+      function statCard(label, value, accent) {
+        return '<div class="stat-card' + (accent ? " accent" : "") + '"><p class="stat-value">' + value +
+          '</p><p class="stat-label">' + label + "</p></div>";
+      }
+      function renderReview(today) {
+        var streak = calcStreak(today);
+        var doneEntries = sortedEntries().filter(function (e) { return e.status === "done"; });
+        var exerciseNames = [];
+        doneEntries.forEach(function (e) { if (exerciseNames.indexOf(e.exercise) === -1) exerciseNames.push(e.exercise); });
+        var exercise = ui.reviewExercise && exerciseNames.indexOf(ui.reviewExercise) !== -1 ? ui.reviewExercise : exerciseNames[0];
+
+        var progressData = doneEntries
+          .filter(function (e) { return e.exercise === exercise; })
+          .slice()
+          .sort(function (a, b) { return a.localDate.localeCompare(b.localDate) || a.id - b.id; })
+          .map(function (e) { return { date: e.localDate, weight: e.weightKg, reps: e.reps, sets: e.sets }; });
+
+        var conditionByDate = {};
+        data.conditions.forEach(function (c) {
+          if (!(c.localDate in conditionByDate)) conditionByDate[c.localDate] = c.value;
+        });
+        var conditionData = Object.keys(conditionByDate).sort().map(function (date) {
+          return { date: date, value: conditionByDate[date] };
+        });
+        var bodyData = sortedBody().slice().reverse().map(function (b) {
+          return { date: b.localDate, value: b.weightKg };
+        });
+
+        var weekStart = shiftDate(today, -6);
+        var weekCount = doneEntries.filter(function (e) { return e.localDate >= weekStart; }).length;
+        var last7Daily = [];
+        for (var i = 0; i < 7; i++) {
+          var date = shiftDate(today, i - 6);
+          last7Daily.push({ date: date, count: dailyCountOn(date) });
+        }
+
+        var html = '<section aria-label="振り返り"><h2 class="page-title">振り返り</h2>' +
+          '<p class="small dim" style="margin-top:0.25rem">重さと回数の進歩と、コンディションの流れを並べて見る。</p>' +
+          '<div class="stat-grid">' + statCard("継続", streak + "日", true) +
+          statCard("直近7日の運動", weekCount + "回", false) +
+          statCard("これまでの運動", doneEntries.length + "回", false) + "</div>";
+
+        html += '<div class="card chart-card"><h3 class="chart-title">日常の意識・直近7日</h3><div class="week-bars">';
+        last7Daily.forEach(function (d) {
+          html += '<div class="week-day"><span class="week-count">' + d.count + '</span>' +
+            '<div class="week-track"><div class="week-fill" style="height:' + (d.count / 6) * 100 + '%"></div></div>' +
+            '<span class="week-date">' + shortDate(d.date) + "</span></div>";
+        });
+        html += "</div></div>";
+
+        if (exerciseNames.length === 0) {
+          html += '<p class="card" style="margin-top:1.5rem;padding:2.5rem 1.25rem;text-align:center;font-size:0.875rem;line-height:1.8;color:var(--dim)">' +
+            "運動を仕上げまで記録すると、ここに進歩グラフが出るよ。<br/>まずは今日のコンディションから。</p>";
+        } else {
+          html += '<div class="chips" style="margin-top:1.5rem" role="group" aria-label="グラフの種目">';
+          exerciseNames.forEach(function (name) {
+            html += '<button type="button" class="chip' + (exercise === name ? " selected" : "") + '" aria-pressed="' + (exercise === name) +
+              '" data-action="review-exercise" data-name="' + esc(name) + '">' + esc(name) + "</button>";
+          });
+          html += "</div>";
+          html += '<div class="card chart-card"><h3 class="chart-title">' + esc(exercise) + 'の進歩<span class="sub">' + progressData.length + "回分</span></h3>" +
+            '<div class="chart-legend"><span><span class="legend-swatch" style="background:var(--accent);opacity:0.55"></span>回数（1セット・左）</span>' +
+            '<span><span class="legend-swatch" style="background:var(--amber);border-radius:999px"></span>重量kg（右）</span></div>' +
+            '<div class="chart-box" data-chart="progress" data-points=\'' + esc(JSON.stringify(progressData)) + '\' aria-label="' + esc(exercise) + 'の重量と回数のグラフ"></div></div>';
+        }
+
+        html += '<div class="card chart-card"><h3 class="chart-title">コンディションの推移</h3>';
+        if (conditionData.length === 0) {
+          html += '<p class="small dim" style="margin-top:0.5rem">コンディションを押すと、ここに流れが出るよ。</p>';
+        } else {
+          html += '<div class="chart-box" data-chart="condition" data-points=\'' + esc(JSON.stringify(conditionData)) + '\' aria-label="コンディション推移のグラフ"></div>';
+        }
+        html += '<p class="xs bold dim" style="margin-top:0.25rem">上下のグラフは同じ日付で連動するよ。点を押すと、その日が両方で光る。重さが伸びた日の調子も一緒に見てみよう。</p></div>';
+
+        if (bodyData.length > 0) {
+          html += '<div class="card chart-card"><h3 class="chart-title">体重の推移</h3>' +
+            '<div class="chart-box" data-chart="body" data-points=\'' + esc(JSON.stringify(bodyData)) + '\' aria-label="体重推移のグラフ"></div></div>';
+        }
+        html += "</section>";
+        return html;
+      }
+
+      /* ---------- sample data ---------- */
+      function buildSampleData() {
+        /* 龍馬さんの想定：49歳・182cm・72kg、週4回、1日4種目、家でもストレッチやヨガ・腕立て・腹筋・懸垂。4週間分。 */
+        var today = todayStr();
+        var entries = [], conditions = [], dailyMarks = [], bodyMeasures = [];
+        var gymDays = [
+          [["デッドリフト", 100, 3, 8], ["ラットプルダウン", 55, 3, 8], ["ベンチプレス", 60, 3, 10], ["スクワット", 80, 3, 10]],
+          [["スクワット", 80, 3, 10], ["ベンチプレス", 60, 3, 10], ["ローイング", 50, 3, 10], ["ショルダープレス", 30, 3, 10]]
+        ];
+        var homeDays = [
+          [["ヨガ", null, 1, 20], ["腕立て伏せ", null, 3, 15], ["ストレッチ", null, 1, 20], ["懸垂", null, 3, 8]],
+          [["ストレッチ", null, 1, 20], ["腹筋", null, 3, 20], ["自重スクワット", null, 3, 20], ["プランク（秒）", null, 3, 60]]
+        ];
+        var condPattern = [3, 4, 4, 5, 3, 4, 5, 4];
+        var dailyPattern = [
+          ["posture", "breathing", "walking", "water", "food"],
+          ["posture", "breathing", "water", "sleep", "food", "walking"],
+          ["posture", "water", "sleep", "food"],
+          ["posture", "breathing", "walking", "water", "sleep", "food"]
+        ];
+        var session = 0;
+        for (var week = 0; week < 4; week++) {
+          var base = shiftDate(today, -27 + week * 7);
+          var plan = [
+            { offset: 0, scene: "gym", set: gymDays[0] },
+            { offset: 1, scene: "home", set: homeDays[0] },
+            { offset: 3, scene: "gym", set: gymDays[1] },
+            { offset: 5, scene: "home", set: homeDays[1] }
+          ];
+          plan.forEach(function (day) {
+            var date = shiftDate(base, day.offset);
+            if (date > today) return;
+            var condition = condPattern[session % condPattern.length];
+            conditions.push({ value: condition, localDate: date, createdAt: date + "T08:00:00.000Z" });
+            dailyPattern[session % dailyPattern.length].forEach(function (item) {
+              dailyMarks.push({ localDate: date, item: item, done: true });
+            });
+            day.set.forEach(function (ex, idx) {
+              var weight = ex[1] == null ? null : ex[1] + week * 2.5;
+              var reps = ex[3] + (ex[1] == null && ex[0] !== "プランク（秒）" && ex[0] !== "ヨガ" && ex[0] !== "ストレッチ" ? week : 0);
+              entries.push({
+                scene: day.scene, exercise: ex[0], weightKg: weight, sets: ex[2], reps: reps,
+                condition: condition, status: "done", localDate: date,
+                createdAt: date + "T" + pad2(9 + idx) + ":00:00.000Z",
+                completedAt: date + "T" + pad2(9 + idx) + ":40:00.000Z"
+              });
+            });
+            session++;
+          });
+          /* 日常の意識だけの日も少し */
+          [2, 4, 6].forEach(function (offset, k) {
+            var date = shiftDate(base, offset);
+            if (date > today) return;
+            dailyPattern[(week + k) % dailyPattern.length].slice(0, 4).forEach(function (item) {
+              if (!dailyMarks.some(function (m) { return m.localDate === date && m.item === item; })) {
+                dailyMarks.push({ localDate: date, item: item, done: true });
+              }
+            });
+          });
+          var measureDate = shiftDate(base, 6);
+          if (measureDate <= today) {
+            bodyMeasures.push({
+              weightKg: Math.round((72.8 - week * 0.3) * 10) / 10,
+              heightCm: week === 0 ? 182 : null,
+              localDate: measureDate,
+              createdAt: measureDate + "T07:00:00.000Z"
+            });
+          }
+        }
+        var settings = defaultSettings();
+        settings.ageYears = 49;
+        return {
+          app: "exercise-management", version: 1, exportedAt: new Date().toISOString(),
+          data: { entries: entries, conditions: conditions, dailyMarks: dailyMarks, bodyMeasures: bodyMeasures, settings: settings }
+        };
+      }
+
+      /* ---------- export / import ---------- */
+      function exportPayload() {
+        function stripId(list) {
+          return list.map(function (item) {
+            var copy = Object.assign({}, item);
+            delete copy.id;
+            return copy;
+          });
+        }
+        return {
+          app: "exercise-management", version: 1, exportedAt: new Date().toISOString(),
+          data: {
+            entries: stripId(sortedEntries()),
+            conditions: stripId(data.conditions.slice().sort(function (a, b) { return a.localDate.localeCompare(b.localDate); })),
+            dailyMarks: stripId(data.dailyMarks.slice().sort(function (a, b) { return a.localDate.localeCompare(b.localDate); })),
+            bodyMeasures: stripId(sortedBody()),
+            settings: Object.assign({}, data.settings)
+          }
+        };
+      }
+      function countSummary(counts) {
+        return "運動" + counts.entries + "件・コンディション" + counts.conditions + "件・日常の意識" + counts.dailyMarks + "件・体重" + counts.bodyMeasures + "件";
+      }
+      function currentCounts() {
+        return {
+          entries: data.entries.length, conditions: data.conditions.length,
+          dailyMarks: data.dailyMarks.length, bodyMeasures: data.bodyMeasures.length
+        };
+      }
+      function isDateStr(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+      function numOrNull(v) { return typeof v === "number" && isFinite(v) ? v : null; }
+      function sanitizeImport(candidate) {
+        var out = { entries: [], conditions: [], dailyMarks: [], bodyMeasures: [], settings: null };
+        (candidate.entries || []).forEach(function (e) {
+          if (!e || (e.scene !== "gym" && e.scene !== "home")) return;
+          if (typeof e.exercise !== "string" || !e.exercise.trim() || !isDateStr(e.localDate)) return;
+          out.entries.push({
+            scene: e.scene, exercise: e.exercise.trim(), weightKg: numOrNull(e.weightKg),
+            sets: numOrNull(e.sets), reps: numOrNull(e.reps), condition: numOrNull(e.condition),
+            status: e.status === "planned" ? "planned" : "done", localDate: e.localDate,
+            createdAt: typeof e.createdAt === "string" ? e.createdAt : e.localDate + "T09:00:00.000Z",
+            completedAt: typeof e.completedAt === "string" ? e.completedAt : null
+          });
+        });
+        (candidate.conditions || []).forEach(function (c) {
+          if (!c || !isDateStr(c.localDate) || typeof c.value !== "number" || c.value < 1 || c.value > 5) return;
+          out.conditions.push({
+            value: Math.round(c.value), localDate: c.localDate,
+            createdAt: typeof c.createdAt === "string" ? c.createdAt : c.localDate + "T08:00:00.000Z"
+          });
+        });
+        var dailyKeys = DAILY_ITEMS.map(function (i) { return i.key; });
+        (candidate.dailyMarks || []).forEach(function (m) {
+          if (!m || !isDateStr(m.localDate) || dailyKeys.indexOf(m.item) === -1) return;
+          out.dailyMarks.push({ localDate: m.localDate, item: m.item, done: m.done !== false });
+        });
+        (candidate.bodyMeasures || []).forEach(function (b) {
+          if (!b || !isDateStr(b.localDate) || typeof b.weightKg !== "number" || !isFinite(b.weightKg)) return;
+          out.bodyMeasures.push({
+            weightKg: b.weightKg, heightCm: numOrNull(b.heightCm), localDate: b.localDate,
+            createdAt: typeof b.createdAt === "string" ? b.createdAt : b.localDate + "T07:00:00.000Z"
+          });
+        });
+        if (candidate.settings && typeof candidate.settings === "object") {
+          var s = Object.assign(defaultSettings(), candidate.settings);
+          if (["none", "daily", "scene"].indexOf(s.reminderMode) === -1) s.reminderMode = "daily";
+          out.settings = s;
+        }
+        return out;
+      }
+      function parseImportText(text) {
+        var parsed;
+        try { parsed = JSON.parse(text); }
+        catch (e) { return { error: "JSONとして読み取れなかったよ。ファイルの中身をそのまま貼ってね。" }; }
+        if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+          return { error: "記録データの形になっていないよ。エクスポートしたJSONを使ってね。" };
+        }
+        if (parsed.app != null && parsed.app !== "exercise-management") {
+          return { error: "このアプリのエクスポートデータではないみたい。" };
+        }
+        if (typeof parsed.version === "number" && parsed.version > 1) {
+          return { error: "新しい形式のデータだよ。アプリを更新してから読み込んでね。" };
+        }
+        var candidate = (typeof parsed.data === "object" && parsed.data !== null) ? parsed.data : parsed;
+        var lists = ["entries", "conditions", "dailyMarks", "bodyMeasures"];
+        for (var i = 0; i < lists.length; i++) {
+          var value = candidate[lists[i]];
+          if (value != null && !Array.isArray(value)) {
+            return { error: "記録データの形が合わないよ。エクスポートしたJSONを使ってね。" };
+          }
+        }
+        var clean = sanitizeImport(candidate);
+        var total = clean.entries.length + clean.conditions.length + clean.dailyMarks.length + clean.bodyMeasures.length;
+        if (total === 0 && clean.settings == null) return { error: "読み込む記録が入っていないよ。" };
+        return {
+          pending: {
+            data: clean,
+            exportedAt: typeof parsed.exportedAt === "string" ? parsed.exportedAt : null
+          }
+        };
+      }
+      function applyImport(mode, incoming) {
+        var imported = { entries: 0, conditions: 0, dailyMarks: 0, bodyMeasures: 0 };
+        var skipped = { entries: 0, conditions: 0, dailyMarks: 0, bodyMeasures: 0 };
+        if (mode === "replace") {
+          data.entries = incoming.entries.map(function (e) { return Object.assign({ id: newId() }, e); });
+          data.conditions = incoming.conditions.map(function (c) { return Object.assign({ id: newId() }, c); });
+          data.dailyMarks = incoming.dailyMarks.map(function (m) { return Object.assign({ id: newId() }, m); });
+          data.bodyMeasures = incoming.bodyMeasures.map(function (b) { return Object.assign({ id: newId() }, b); });
+          imported = {
+            entries: incoming.entries.length, conditions: incoming.conditions.length,
+            dailyMarks: incoming.dailyMarks.length, bodyMeasures: incoming.bodyMeasures.length
+          };
+          var settingsApplied = false;
+          if (incoming.settings) { data.settings = incoming.settings; settingsApplied = true; }
+          ui.pendingCounts = {};
+          saveData();
+          return { imported: imported, skipped: skipped, settingsApplied: settingsApplied };
+        }
+        var entryKeys = {};
+        data.entries.forEach(function (e) { entryKeys[e.scene + "|" + e.exercise + "|" + e.localDate + "|" + e.createdAt] = true; });
+        incoming.entries.forEach(function (e) {
+          var key = e.scene + "|" + e.exercise + "|" + e.localDate + "|" + e.createdAt;
+          if (entryKeys[key]) { skipped.entries++; return; }
+          entryKeys[key] = true;
+          data.entries.push(Object.assign({ id: newId() }, e));
+          imported.entries++;
+        });
+        var condDates = {};
+        data.conditions.forEach(function (c) { condDates[c.localDate] = true; });
+        incoming.conditions.forEach(function (c) {
+          if (condDates[c.localDate]) { skipped.conditions++; return; }
+          condDates[c.localDate] = true;
+          data.conditions.push(Object.assign({ id: newId() }, c));
+          imported.conditions++;
+        });
+        var markKeys = {};
+        data.dailyMarks.forEach(function (m) { markKeys[m.localDate + "|" + m.item] = true; });
+        incoming.dailyMarks.forEach(function (m) {
+          var key = m.localDate + "|" + m.item;
+          if (markKeys[key]) { skipped.dailyMarks++; return; }
+          markKeys[key] = true;
+          data.dailyMarks.push(Object.assign({ id: newId() }, m));
+          imported.dailyMarks++;
+        });
+        var bodyKeys = {};
+        data.bodyMeasures.forEach(function (b) { bodyKeys[b.localDate + "|" + b.createdAt] = true; });
+        incoming.bodyMeasures.forEach(function (b) {
+          var key = b.localDate + "|" + b.createdAt;
+          if (bodyKeys[key]) { skipped.bodyMeasures++; return; }
+          bodyKeys[key] = true;
+          data.bodyMeasures.push(Object.assign({ id: newId() }, b));
+          imported.bodyMeasures++;
+        });
+        saveData();
+        return { imported: imported, skipped: skipped, settingsApplied: false };
+      }
+
+      /* ---------- render: settings ---------- */
+      function ensureSettingsDraft() {
+        if (!ui.settingsDraft) {
+          ui.settingsDraft = Object.assign({}, data.settings, {
+            ageInput: data.settings.ageYears != null ? String(data.settings.ageYears) : ""
+          });
+        }
+        return ui.settingsDraft;
+      }
+      function timeField(label, id, value) {
+        return '<label class="card time-field"><span class="bold">' + label + '</span>' +
+          '<input type="time" aria-label="' + label + '" id="' + id + '" value="' + esc(value) + '" /></label>';
+      }
+      function measureFrequencyField(label, which, value, status) {
+        var statusText;
+        if (value == null) statusText = "お知らせしない";
+        else if (status.lastDate == null) statusText = "まだ記録がないよ。次に開いたときから知らせる";
+        else if (status.due) statusText = "前回 " + formatDateJa(status.lastDate) + "・期限が来てるよ";
+        else statusText = "前回 " + formatDateJa(status.lastDate) + "・次回 " + (status.nextDate ? formatDateJa(status.nextDate) : "");
+        var html = '<div class="card freq-card"><p class="bold">' + label + '</p>' +
+          '<div class="freq-chips" role="radiogroup" aria-label="' + label + '">';
+        MEASURE_FREQUENCIES.forEach(function (f) {
+          html += '<button type="button" class="freq-chip' + (value === f.days ? " selected" : "") + '" role="radio" aria-checked="' + (value === f.days) +
+            '" aria-label="' + label + "：" + f.label + '" data-action="measure-freq" data-which="' + which +
+            '" data-days="' + (f.days == null ? "" : f.days) + '">' + f.label + "</button>";
+        });
+        html += '</div><p class="freq-status' + (status.due && value != null ? " due" : "") + '">' + statusText + "</p></div>";
+        return html;
+      }
+      function transferPanel() {
+        var counts = currentCounts();
+        var html = '<section class="transfer" aria-label="記録データのエクスポートとインポート">' +
+          '<h3 class="font-display" style="font-size:1.125rem;font-weight:900">記録データ</h3>' +
+          '<p class="small dim" style="margin-top:0.25rem;line-height:1.7">バックアップや引っ越し用に、全記録をJSONで出し入れできるよ。いまの記録は' + countSummary(counts) + "。</p>" +
+          '<button type="button" class="sample-btn" data-action="load-sample">サンプルを読み込む（4週間分）</button>' +
+          '<p class="note-text">龍馬さんの想定データ（49歳・182cm・72kg、週4回・1日4種目）。読み込む前に件数を確認できて、今の記録を残したまま追加もできるよ。</p>' +
+          '<div class="export-row">' +
+          '<button type="button" class="export-btn primary" data-action="export-download">' + icon("download", 20) + "JSONファイルで保存</button>" +
+          '<button type="button" class="export-btn" data-action="export-copy">' + icon("copy", 20) + "JSONをコピー</button></div>" +
+          '<p class="note-text">ファイルには全記録が入るよ。置き場所や渡す相手は、自分で選んでね。</p>';
+        if (ui.exportText) {
+          html += '<textarea class="json-area" aria-label="エクスポートしたJSON" readonly rows="6" id="export-text">' + esc(ui.exportText) + "</textarea>";
+        }
+        html += '<h4 class="font-display" style="margin-top:1.75rem;font-size:1rem;font-weight:900">インポート</h4>' +
+          '<p class="small dim" style="margin-top:0.25rem;line-height:1.7">エクスポートしたJSONファイルを選ぶか、下に貼り付けてね。読み込む前に件数を確認できるよ。</p>' +
+          '<input type="file" accept=".json,application/json" aria-label="インポートするJSONファイルを選ぶ" class="sr-only" id="import-file" />' +
+          '<button type="button" class="wide-soft-btn" data-action="pick-import-file">' + icon("upload", 20) +
+          (ui.importFileName ? "ファイル：" + esc(ui.importFileName) : "JSONファイルを選ぶ") + "</button>" +
+          '<textarea class="json-area" aria-label="インポートするJSONを貼り付け" placeholder="または、JSONをここに貼り付け" rows="5" id="import-text">' + esc(ui.importText) + "</textarea>" +
+          '<button type="button" class="wide-soft-btn alt" data-action="check-import"' + (ui.importText.trim() ? "" : " disabled") + ">読み込んで確認する</button>";
+        if (ui.transferError) html += '<p class="error" role="alert">' + esc(ui.transferError) + "</p>";
+        if (ui.transferResult) html += '<p class="notice" role="status">' + esc(ui.transferResult) + "</p>";
+
+        if (ui.pendingImport) {
+          var p = ui.pendingImport.data;
+          var pendingCounts = {
+            entries: p.entries.length, conditions: p.conditions.length,
+            dailyMarks: p.dailyMarks.length, bodyMeasures: p.bodyMeasures.length
+          };
+          html += '<div class="card import-preview" id="import-preview"><h5 class="font-display" style="font-size:1rem;font-weight:900">読み込む内容の確認</h5>' +
+            '<p class="small" style="margin-top:0.375rem;line-height:1.7">' + countSummary(pendingCounts) +
+            (p.settings != null ? "・リマインダー設定つき" : "") + "</p>";
+          if (ui.pendingImport.exportedAt && !isNaN(Date.parse(ui.pendingImport.exportedAt))) {
+            html += '<p class="xs bold dim" style="margin-top:0.125rem">エクスポート日時：' +
+              new Date(ui.pendingImport.exportedAt).toLocaleString("ja-JP") + "</p>";
+          }
+          html += '<p class="xs bold dim" style="margin-top:0.125rem">いまの記録：' + countSummary(counts) + "</p>" +
+            '<div class="mode-list" role="radiogroup" aria-label="インポートの方法">' +
+            '<button type="button" class="mode-btn' + (ui.importMode === "merge" ? " selected" : "") + '" role="radio" aria-checked="' + (ui.importMode === "merge") + '" data-action="import-mode" data-mode="merge">' +
+            '<span><span class="mode-label" style="font-size:1rem">追加する（おすすめ）</span>' +
+            '<span class="mode-note">今の記録はそのまま。同じ記録は重複しないようスキップ</span></span>' +
+            (ui.importMode === "merge" ? icon("check", 22) : "") + "</button>" +
+            '<button type="button" class="mode-btn' + (ui.importMode === "replace" ? " danger-selected" : "") + '" role="radio" aria-checked="' + (ui.importMode === "replace") + '" data-action="import-mode" data-mode="replace">' +
+            '<span><span class="mode-label" style="font-size:1rem">置き換える</span>' +
+            '<span class="mode-note">今の記録を全部消して、この内容にする</span></span>' +
+            (ui.importMode === "replace" ? icon("check", 22) : "") + "</button></div>";
+          if (ui.importMode === "replace") {
+            html += '<p class="warn-box">今の記録（' + countSummary(counts) + "）は消えて、元に戻せないよ。先に上の「JSONファイルで保存」でバックアップしておくと安心。</p>";
+          }
+          html += '<div class="import-actions">' +
+            '<button type="button" class="import-confirm' + (ui.importMode === "replace" ? " danger" : "") + '" data-action="confirm-import">' +
+            (ui.importMode === "replace" ? "置き換えてインポート" : "追加でインポート") + "</button>" +
+            '<button type="button" class="import-cancel" data-action="cancel-import">やめる</button></div></div>';
+        }
+        html += "</section>";
+        return html;
+      }
+      function renderSettings(today) {
+        var draft = ensureSettingsDraft();
+        var last = lastMeasureDates();
+        var weightStatus = measureStatus(last.weight, draft.weightReminderDays, today);
+        var heightStatus = measureStatus(last.height, draft.heightReminderDays, today);
+        var modes = [
+          { key: "none", label: "なし", note: "自分のペースで" },
+          { key: "daily", label: "1日1回", note: "決めた時刻に、今日の記録を促す" },
+          { key: "scene", label: "場面別", note: "日常・ジム・家、それぞれの時刻に" }
+        ];
+        var html = '<section aria-label="設定"><h2 class="page-title">設定</h2>' +
+          '<h3 class="settings-h first">プロフィール</h3>' +
+          '<label class="card age-field"><span class="bold">年齢<span class="xs bold dim" style="margin-left:0.375rem">任意</span></span>' +
+          '<span style="display:flex;align-items:center;gap:0.25rem">' +
+          '<input aria-label="年齢（任意）" inputmode="numeric" placeholder="未入力" id="age-input" value="' + esc(draft.ageInput) + '" />' +
+          '<span class="bold dim">歳</span></span></label>' +
+          '<p class="note-text">年齢は入れなくても大丈夫。入れておくと、AIアドバイスなどで年齢も考慮されるよ。入れなければ、年齢は考慮されない。</p>' +
+          '<h3 class="settings-h">リマインダー</h3><div class="mode-list" role="radiogroup" aria-label="リマインダーの頻度">';
+        modes.forEach(function (m) {
+          html += '<button type="button" class="mode-btn' + (draft.reminderMode === m.key ? " selected" : "") + '" role="radio" aria-checked="' + (draft.reminderMode === m.key) +
+            '" data-action="reminder-mode" data-mode="' + m.key + '">' +
+            '<span><span class="mode-label">' + m.label + '</span><span class="mode-note">' + m.note + "</span></span>" +
+            (draft.reminderMode === m.key ? icon("check", 24) : "") + "</button>";
+        });
+        html += "</div>";
+        if (draft.reminderMode === "daily") html += timeField("知らせる時刻", "time-daily-main", draft.reminderTime);
+        if (draft.reminderMode === "scene") {
+          html += timeField("日常の意識の時刻", "time-scene-daily", draft.reminderTimeDaily);
+          html += timeField("ジムの時刻", "time-scene-gym", draft.reminderTimeGym);
+          html += timeField("家の時刻", "time-scene-home", draft.reminderTimeHome);
+        }
+        html += '<h3 class="settings-h">体重・身長の計測リマインド</h3>' +
+          '<p class="small dim" style="margin-top:0.25rem;line-height:1.7">期限が来たら、「今日」の画面で知らせるよ。頻度は選べて、オフにもできる。</p>' +
+          measureFrequencyField("体重を測る頻度", "weight", draft.weightReminderDays, weightStatus) +
+          measureFrequencyField("身長を測る頻度", "height", draft.heightReminderDays, heightStatus) +
+          '<button type="button" class="big-btn" style="margin-top:1.5rem" data-action="save-settings">設定を保存する</button>';
+        if (ui.settingsError) html += '<p class="error" role="alert">' + esc(ui.settingsError) + "</p>";
+        html += '<p class="small dim" style="margin-top:0.75rem;line-height:1.7">リマインダーも計測のお知らせも、いまはこの画面を開いたときに知らせる形だよ。スマホへのプッシュ通知は、まだ付けていない。</p>';
+        html += transferPanel();
+        html += '<div class="card about-card"><h3 class="font-display" style="font-size:1.125rem;font-weight:900">この記録について</h3><ul>' +
+          "<li>・記録はプライベート既定。このブラウザの中だけに保存される。</li>" +
+          "<li>・食事は意識だけ。カロリー計算はしない。</li>" +
+          "<li>・価値観は「強くなって、長く健康でいること」。</li></ul></div>";
+        html += "</section>";
+        return html;
+      }
+
+      /* ---------- render root ---------- */
+      function render() {
+        var today = todayStr();
+        var html = "";
+        if (ui.tab !== "today" && ui.notice) html += '<p class="notice" role="status" style="margin-top:1rem">' + esc(ui.notice) + "</p>";
+        if (ui.tab === "today") html += renderToday(today);
+        else if (ui.tab === "timeline") html += renderTimeline(today);
+        else if (ui.tab === "review") html += renderReview(today);
+        else html += renderSettings(today);
+        document.getElementById("main").innerHTML = html;
+        document.getElementById("nav-inner").innerHTML = TABS.map(function (tab) {
+          return '<button type="button" class="nav-btn' + (ui.tab === tab.key ? " selected" : "") + '" aria-pressed="' + (ui.tab === tab.key) +
+            '" data-action="tab" data-tab="' + tab.key + '">' + icon(tab.icon, 24) + tab.label + "</button>";
+        }).join("");
+        drawCharts();
+      }
+
+      /* ---------- actions ---------- */
+      function pickExercise(name, forScene) {
+        ui.exercise = name;
+        var scene = forScene || ui.scene;
+        var last = sortedEntries().filter(function (e) {
+          return e.scene === scene && e.exercise === name && e.status === "done";
+        })[0];
+        if (last && last.weightKg != null) ui.weight = last.weightKg;
+      }
+      function readSettingsInputs() {
+        var draft = ensureSettingsDraft();
+        var age = document.getElementById("age-input");
+        if (age) draft.ageInput = age.value;
+        var t1 = document.getElementById("time-daily-main");
+        if (t1 && t1.value) draft.reminderTime = t1.value;
+        var t2 = document.getElementById("time-scene-daily");
+        if (t2 && t2.value) draft.reminderTimeDaily = t2.value;
+        var t3 = document.getElementById("time-scene-gym");
+        if (t3 && t3.value) draft.reminderTimeGym = t3.value;
+        var t4 = document.getElementById("time-scene-home");
+        if (t4 && t4.value) draft.reminderTimeHome = t4.value;
+      }
+      function startImportPreview(text) {
+        ui.transferResult = "";
+        var result = parseImportText(text);
+        if (result.error) {
+          ui.pendingImport = null;
+          ui.transferError = result.error;
+        } else {
+          ui.pendingImport = result.pending;
+          ui.importMode = "merge";
+          ui.transferError = "";
+        }
+        render();
+        var preview = document.getElementById("import-preview");
+        if (preview) preview.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      document.addEventListener("click", function (event) {
+        var target = event.target.closest("[data-action]");
+        if (!target) return;
+        var action = target.getAttribute("data-action");
+        var today = todayStr();
+
+        if (action === "tab") {
+          ui.tab = target.getAttribute("data-tab");
+          ui.notice = "";
+          ui.confirmDeleteId = null;
+          ui.confirmDeleteBodyId = null;
+          if (ui.tab === "settings") ui.settingsDraft = null;
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "go-today") {
+          ui.tab = "today";
+          render();
+          window.scrollTo(0, 0);
+        } else if (action === "condition") {
+          var value = Number(target.getAttribute("data-value"));
+          var existing = conditionOn(today);
+          if (existing) { existing.value = value; existing.createdAt = new Date().toISOString(); }
+          else data.conditions.push({ id: newId(), value: value, localDate: today, createdAt: new Date().toISOString() });
+          saveData();
+          ui.notice = "コンディションを記録したよ。";
+          render();
+        } else if (action === "scene") {
+          ui.scene = target.getAttribute("data-scene");
+          pickExercise((ui.scene === "gym" ? GYM_PRESETS : HOME_PRESETS)[0], ui.scene);
+          render();
+        } else if (action === "exercise") {
+          pickExercise(target.getAttribute("data-name"));
+          render();
+        } else if (action === "weight-step") {
+          var input = document.getElementById("weight-input");
+          if (input) { var parsed = Number(input.value); if (!isNaN(parsed)) ui.weight = Math.max(0, parsed); }
+          ui.weight = Math.max(0, Math.round((ui.weight + Number(target.getAttribute("data-delta"))) * 10) / 10);
+          render();
+        } else if (action === "create-entry") {
+          var conditionToday = conditionOn(today);
+          var weightInput = document.getElementById("weight-input");
+          if (weightInput) { var w = Number(weightInput.value); if (!isNaN(w)) ui.weight = Math.max(0, w); }
+          data.entries.push({
+            id: newId(), scene: ui.scene, exercise: ui.exercise.trim(),
+            weightKg: ui.scene === "gym" ? ui.weight : null,
+            sets: null, reps: null,
+            condition: conditionToday ? conditionToday.value : null,
+            status: "planned", localDate: today,
+            createdAt: new Date().toISOString(), completedAt: null
+          });
+          saveData();
+          ui.notice = "運動前を記録したよ。終わったらセットと回数を入れてね。";
+          render();
+          window.setTimeout(function () {
+            var section = document.getElementById("pending-section");
+            if (section) section.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 80);
+        } else if (action === "pending-step") {
+          var pid = target.getAttribute("data-id");
+          var field = target.getAttribute("data-field");
+          var counts = ui.pendingCounts[pid];
+          if (counts) {
+            var min = Number(target.getAttribute("data-min"));
+            var max = Number(target.getAttribute("data-max"));
+            counts[field] = Math.min(max, Math.max(min, counts[field] + Number(target.getAttribute("data-delta"))));
+          }
+          render();
+        } else if (action === "complete-entry") {
+          var cid = Number(target.getAttribute("data-id"));
+          var entry = data.entries.filter(function (e) { return e.id === cid; })[0];
+          if (entry) {
+            var c = ui.pendingCounts[cid] || { sets: 3, reps: 10 };
+            entry.sets = c.sets;
+            entry.reps = c.reps;
+            entry.status = "done";
+            entry.completedAt = new Date().toISOString();
+            delete ui.pendingCounts[cid];
+            saveData();
+            ui.notice = "おつかれさま！" + entry.exercise + "を記録したよ。";
+          }
+          render();
+        } else if (action === "ask-delete") {
+          ui.confirmDeleteId = Number(target.getAttribute("data-id"));
+          render();
+        } else if (action === "cancel-delete") {
+          ui.confirmDeleteId = null;
+          render();
+        } else if (action === "delete-entry") {
+          var did = Number(target.getAttribute("data-id"));
+          var wasPlanned = data.entries.some(function (e) { return e.id === did && e.status === "planned"; });
+          data.entries = data.entries.filter(function (e) { return e.id !== did; });
+          delete ui.pendingCounts[did];
+          ui.confirmDeleteId = null;
+          if (ui.editingId === did) ui.editingId = null;
+          saveData();
+          ui.notice = wasPlanned ? "運動前の記録を取り消したよ。" : "記録を消したよ。";
+          render();
+        } else if (action === "ask-delete-body") {
+          ui.confirmDeleteBodyId = Number(target.getAttribute("data-id"));
+          render();
+        } else if (action === "delete-body") {
+          var bid = Number(target.getAttribute("data-id"));
+          data.bodyMeasures = data.bodyMeasures.filter(function (b) { return b.id !== bid; });
+          ui.confirmDeleteBodyId = null;
+          saveData();
+          ui.notice = "体重の記録を消したよ。";
+          render();
+        } else if (action === "daily") {
+          var key = target.getAttribute("data-key");
+          var mark = data.dailyMarks.filter(function (m) { return m.localDate === today && m.item === key; })[0];
+          if (mark) mark.done = !mark.done;
+          else data.dailyMarks.push({ id: newId(), localDate: today, item: key, done: true });
+          saveData();
+          render();
+        } else if (action === "timeline-filter") {
+          ui.timelineFilter = target.getAttribute("data-filter");
+          ui.confirmDeleteId = null;
+          ui.confirmDeleteBodyId = null;
+          render();
+        } else if (action === "toggle-edit") {
+          var eid = Number(target.getAttribute("data-id"));
+          ui.editingId = ui.editingId === eid ? null : eid;
+          render();
+        } else if (action === "review-exercise") {
+          ui.reviewExercise = target.getAttribute("data-name");
+          render();
+        } else if (action === "chart-point") {
+          var date = target.getAttribute("data-date");
+          ui.selectedDate = ui.selectedDate === date ? null : date;
+          render();
+        } else if (action === "reminder-mode") {
+          readSettingsInputs();
+          ensureSettingsDraft().reminderMode = target.getAttribute("data-mode");
+          render();
+        } else if (action === "measure-freq") {
+          readSettingsInputs();
+          var draft = ensureSettingsDraft();
+          var daysAttr = target.getAttribute("data-days");
+          var days = daysAttr === "" ? null : Number(daysAttr);
+          if (target.getAttribute("data-which") === "weight") draft.weightReminderDays = days;
+          else draft.heightReminderDays = days;
+          render();
+        } else if (action === "save-settings") {
+          readSettingsInputs();
+          var d = ensureSettingsDraft();
+          var trimmed = d.ageInput.trim();
+          var ageYears = null;
+          if (trimmed) {
+            ageYears = Number(trimmed);
+            if (!Number.isInteger(ageYears) || ageYears < 1 || ageYears > 120) {
+              ui.settingsError = "年齢は1〜120の整数で入力してね。空欄なら未入力になるよ。";
+              render();
+              return;
+            }
+          }
+          data.settings = {
+            reminderMode: d.reminderMode,
+            reminderTime: d.reminderTime,
+            reminderTimeDaily: d.reminderTimeDaily,
+            reminderTimeGym: d.reminderTimeGym,
+            reminderTimeHome: d.reminderTimeHome,
+            ageYears: ageYears,
+            weightReminderDays: d.weightReminderDays,
+            heightReminderDays: d.heightReminderDays
+          };
+          ui.settingsError = "";
+          saveData();
+          ui.notice = "設定を保存したよ。";
+          render();
+        } else if (action === "load-sample") {
+          ui.tab = "settings";
+          ui.settingsDraft = null;
+          ui.importText = "";
+          ui.importFileName = "";
+          startImportPreview(JSON.stringify(buildSampleData()));
+        } else if (action === "export-download") {
+          var text = JSON.stringify(exportPayload(), null, 2);
+          var blob = new Blob([text], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var link = document.createElement("a");
+          link.href = url;
+          link.download = "exercise-management-" + todayStr() + ".json";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+          ui.transferError = "";
+          ui.transferResult = "記録データをJSONファイルで保存したよ。";
+          ui.notice = ui.transferResult;
+          render();
+        } else if (action === "export-copy") {
+          var copyText = JSON.stringify(exportPayload(), null, 2);
+          var doneCopy = function (message, fallback) {
+            ui.transferError = "";
+            ui.transferResult = message;
+            ui.notice = message;
+            ui.exportText = fallback ? copyText : "";
+            render();
+            if (fallback) {
+              var area = document.getElementById("export-text");
+              if (area) { area.focus(); area.select(); }
+            }
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(
+              function () { doneCopy("記録データをコピーしたよ。", false); },
+              function () { doneCopy("自動でコピーできなかったので、下に表示したよ。長押しでコピーしてね。", true); }
+            );
+          } else {
+            doneCopy("自動でコピーできなかったので、下に表示したよ。長押しでコピーしてね。", true);
+          }
+        } else if (action === "pick-import-file") {
+          var fileInput = document.getElementById("import-file");
+          if (fileInput) fileInput.click();
+        } else if (action === "check-import") {
+          var area2 = document.getElementById("import-text");
+          ui.importText = area2 ? area2.value : ui.importText;
+          startImportPreview(ui.importText);
+        } else if (action === "import-mode") {
+          ui.importMode = target.getAttribute("data-mode");
+          render();
+        } else if (action === "cancel-import") {
+          ui.pendingImport = null;
+          render();
+        } else if (action === "confirm-import") {
+          if (!ui.pendingImport) return;
+          var mode = ui.importMode;
+          var result = applyImport(mode, ui.pendingImport.data);
+          var skippedTotal = result.skipped.entries + result.skipped.conditions + result.skipped.dailyMarks + result.skipped.bodyMeasures;
+          var message = mode === "merge"
+            ? "インポートしたよ。追加：" + countSummary(result.imported) +
+              (skippedTotal > 0 ? "（すでにあった" + skippedTotal + "件はスキップ）" : "") + "。今までの記録はそのままだよ。"
+            : "インポートしたよ。記録を置き換えた：" + countSummary(result.imported) +
+              (result.settingsApplied ? "。リマインダー設定も戻したよ" : "") + "。";
+          ui.transferResult = message;
+          ui.notice = message;
+          ui.pendingImport = null;
+          ui.importText = "";
+          ui.importFileName = "";
+          ui.transferError = "";
+          ui.settingsDraft = null;
+          render();
+          if (mode === "replace") window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.addEventListener("submit", function (event) {
+        var form = event.target;
+        var today = todayStr();
+        if (form.id === "custom-exercise-form") {
+          event.preventDefault();
+          var input = document.getElementById("custom-exercise");
+          var name = input ? input.value.trim() : "";
+          if (!name) return;
+          pickExercise(name);
+          render();
+        } else if (form.id === "body-form") {
+          event.preventDefault();
+          var weightInput = document.getElementById("body-weight");
+          var heightInput = document.getElementById("body-height");
+          var weightKg = Number(weightInput.value);
+          if (!weightInput.value.trim() || isNaN(weightKg) || weightKg < 20 || weightKg > 300) {
+            ui.bodyError = "体重を20〜300kgの範囲で入力してね。";
+            render();
+            return;
+          }
+          var heightCm = heightInput.value.trim() ? Number(heightInput.value) : null;
+          if (heightCm != null && (isNaN(heightCm) || heightCm < 100 || heightCm > 250)) {
+            ui.bodyError = "身長は100〜250cmの範囲で入力してね。";
+            render();
+            return;
+          }
+          data.bodyMeasures.push({
+            id: newId(), weightKg: weightKg, heightCm: heightCm,
+            localDate: today, createdAt: new Date().toISOString()
+          });
+          ui.bodyError = "";
+          saveData();
+          ui.notice = "体重を記録したよ。";
+          render();
+        } else if (form.hasAttribute("data-edit-form")) {
+          event.preventDefault();
+          var eid = Number(form.getAttribute("data-edit-form"));
+          var entry = data.entries.filter(function (e) { return e.id === eid; })[0];
+          if (!entry) return;
+          var exerciseName = form.elements.exercise.value.trim();
+          if (!exerciseName) return;
+          function parseField(v) {
+            if (!v.trim()) return null;
+            var n = Number(v);
+            return isNaN(n) ? undefined : n;
+          }
+          var weightKg2 = parseField(form.elements.weightKg.value);
+          var sets = parseField(form.elements.sets.value);
+          var reps = parseField(form.elements.reps.value);
+          if (weightKg2 === undefined || sets === undefined || reps === undefined) {
+            ui.notice = "直せませんでした。数値を確認してね。";
+            render();
+            return;
+          }
+          entry.exercise = exerciseName;
+          entry.weightKg = weightKg2;
+          entry.sets = sets;
+          entry.reps = reps;
+          ui.editingId = null;
+          saveData();
+          ui.notice = "記録を直したよ。";
+          render();
+        }
+      });
+
+      document.addEventListener("change", function (event) {
+        if (event.target.id === "import-file") {
+          var file = event.target.files && event.target.files[0];
+          if (!file) return;
+          ui.importFileName = file.name;
+          file.text().then(function (text) {
+            ui.importText = text;
+            startImportPreview(text);
+          }, function () {
+            ui.pendingImport = null;
+            ui.transferError = "ファイルを読めなかったよ。もう一度選んでみてね。";
+            render();
+          });
+        }
+      });
+      document.addEventListener("input", function (event) {
+        if (event.target.id === "import-text") {
+          ui.importText = event.target.value;
+          ui.pendingImport = null;
+          var btn = document.querySelector('[data-action="check-import"]');
+          if (btn) btn.disabled = !ui.importText.trim();
+        }
+        if (event.target.id === "export-text") return;
+      });
+      document.addEventListener("focusin", function (event) {
+        if (event.target.id === "export-text") event.target.select();
+      });
+
+      var resizeTimer = null;
+      window.addEventListener("resize", function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(drawCharts, 150);
+      });
+
+      if (!storageOk) {
+        ui.notice = "この環境ではブラウザ保存が使えないみたい。記録はこの画面を開いている間だけ残るよ。設定のJSONエクスポートで残してね。";
+      }
+      render();
+</script>
+  </body>
+</html>
